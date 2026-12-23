@@ -1,0 +1,3040 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七门课，七种解法 · 大学复习手册</title>
+<style>
+/* 全学科阅读器 3.2。内联到 head，body 加 review-reader。保留原始图像配色。 */
+:root {
+  color-scheme: light;
+  --paper: #f5f8fa;
+  --surface: #fff;
+  --tint-1: #e8f0f3;
+  --tint-2: #d9e6ec;
+  --accent: #056e69;
+  --accent-dark: #00534f;
+  --accent-wash: #dcf2eb;
+  --signal: #bc4d28;
+  --mark: #ffe591;
+  --cool: #245e99;
+  --cool-wash: #e6f0fa;
+  --ok: #2b6a4c;
+  --ok-wash: #e0efe6;
+  --danger: #8f1f1f;
+  --danger-wash: #f9e0dc;
+  --ink: #152d43;
+  --ink-2: #324c60;
+  --muted: #526a7c;
+  --rule: #d2dfe6;
+  --rule-strong: #9cb2bf;
+  --control: #708594;
+  --focus: #145fa7;
+  --radius: 8px;
+  --measure: 36em;          /* 正文行宽：约 36 个汉字 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --heading-font: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", serif;
+  --book-font: Georgia, "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", SimSun, serif;
+  --book-ink: #17232b;
+  --practice: #b51c39;
+  --practice-tint: #fbe7eb;
+  --map-blue: #00698f;
+  --map-tint: #e0f3fa;
+  --gloss: #006f74;
+  --gloss-tint: #def1ef;
+  --text-font: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 17px/1.85 var(--text-font);
+  -webkit-text-size-adjust: 100%;
+}
+::selection { color: var(--ink); background: var(--mark); }
+a { color: var(--accent-dark); text-underline-offset: .2em; text-decoration-thickness: .07em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+/* ───────── 2. 骨架：左目录 + 右阅读栏 ───────── */
+.review-shell {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16.5rem) minmax(0, 1fr);
+  gap: clamp(24px, 4.5vw, 64px);
+  align-items: start;
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 32px 0 72px;
+}
+.review-reading { width: 100%; min-width: 0; max-width: 950px; overflow-wrap: anywhere; }
+.review-reading :is(img, video, canvas, picture) { max-width: 100%; height: auto; }
+.review-reading :is(fieldset, legend) { min-inline-size: 0; max-inline-size: 100%; }
+.review-reading :is(p,li) { text-wrap: pretty; }
+.review-reading pre {
+  margin: var(--s4) 0; max-width: 100%; overflow: auto;
+  padding: var(--s4) var(--s5); border-radius: var(--radius);
+  color: #eff8ff; background: #142e43; tab-size: 4;
+  font: .92rem/1.75 var(--mono-font); white-space: pre; overflow-wrap: normal;
+}
+.review-reading code { font-family: var(--mono-font); }
+
+.review-toc { position: sticky; top: 20px; max-height: calc(100dvh - 40px); overflow: auto; padding: 0 20px 12px 0; border-right: 1px solid var(--rule); min-width: 0; }
+.review-toc .toc-brand { display: flex; gap: 10px; align-items: center; margin: 0 0 var(--s5); font-size: 1.18rem; font-weight: 750; }
+.toc-brand svg { color: var(--accent); flex: none; }
+.review-toc nav a { display: flex; align-items: center; gap: var(--s3); min-height: 44px; color: var(--ink-2); }
+.review-toc nav a span { font-size: .8rem; font-weight: 500; color: var(--muted); }
+.review-toc input[type="search"] { font-size: 1rem; }
+.review-chapter h2 .subject { color: var(--accent); display: block; font: 700 .9rem/1.45 var(--text-font); margin-bottom: var(--s2); letter-spacing: .05em; }
+.review-chapter .review-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: var(--s5); margin-block: var(--s5); }
+.review-pair > * { min-width: 0; }
+.review-chapter .review-pair > figure { margin: 0; }
+.review-pair > div > :first-child { margin-top: 0; }
+.review-toc nav { margin-block: var(--s3); }
+.review-toc a {
+  display: block;
+  padding: 8px 10px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.review-toc a:hover { color: var(--ink); background: var(--tint-1); }
+.review-toc a[aria-current] {
+  color: var(--ink);
+  border-left-color: var(--accent);
+  background: var(--accent-wash);
+  font-weight: 650;
+}
+.review-toc details { margin-block: var(--s3); border-top: 1px solid var(--rule); }
+.review-toc summary {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+.review-toc summary::-webkit-details-marker { display: none; }
+.review-toc summary::before { content: "▸"; color: var(--accent); }
+.review-toc details[open] summary::before { content: "▾"; }
+.review-toc p { margin: 0 0 var(--s2); font-size: .92rem; }
+.review-toc h4 {
+  margin: var(--s4) 0 var(--s1);
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+/* ───────── 3. 扉页 ───────── */
+.review-opening { padding: 0 0 var(--s5); border-bottom: 1px solid var(--rule-strong); }
+.review-opening h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 4.3vw, 3.35rem)/1.24 var(--heading-font);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.review-opening p { margin-block: var(--s3) 0; max-width: 40em; color: var(--ink-2); }
+.review-opening :is(dl, ul, ol) { margin-block: var(--s5) 0; }
+.review-opening .review-edition {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 12px;
+  color: var(--accent-dark); font: 650 .82rem/1.5 var(--text-font); letter-spacing: .1em;
+}
+.review-edition::before { content: ""; background: var(--accent); width: 36px; height: 3px; }
+/* 由作者按本节任务选择，嵌套时作用域只到当前单元。 */
+[data-review-mode="calculate"] { --accent: #175c9f; --accent-dark: #124474; --accent-wash: #e3effc; }
+[data-review-mode="trace"] { --accent: #5349a0; --accent-dark: #3c347a; --accent-wash: #eeecff; }
+[data-review-mode="observe"] { --accent: #066b5d; --accent-dark: #005145; --accent-wash: #def2ea; }
+[data-review-mode="argue"] { --accent: #934722; --accent-dark: #76371b; --accent-wash: #faeade; }
+[data-review-mode="design"] { --accent: #815186; --accent-dark: #5e3463; --accent-wash: #f6eaf5; }
+[data-review-mode="calculate"] :is(td, .review-math, .review-derive) { font-variant-numeric: tabular-nums; }
+[data-review-mode="argue"] blockquote {
+  margin: var(--s4) 0; padding: .6em 1em; border-inline-start: 3px solid var(--accent);
+  background: var(--accent-wash); font: 500 1.2rem/1.85 var(--heading-font);
+}
+.review-reading .review-route {
+  display: flex; flex-wrap: wrap; list-style: none; gap: 4px 16px; margin: 0 0 20px;
+  padding: 8px 0; border-block: 1px solid var(--rule); color: var(--accent-dark);
+  font: 600 .91rem/1.6 var(--text-font); counter-reset: checkpoint;
+}
+.review-route li { counter-increment: checkpoint; }
+.review-route li::before {
+  content: counter(checkpoint, decimal-leading-zero); margin-inline-end: .55em;
+  font: 600 .82em/1 var(--mono-font); color: var(--accent);
+}
+.review-reading .review-cite { font-size: .88rem; color: var(--muted); max-width: none; margin-top: var(--s3); }
+.review-reading .review-cite a { color: var(--accent-dark); text-underline-offset: 3px; }
+.review-sources { border-block: 1px solid var(--rule); padding-block: var(--s3); margin-block: var(--s4); }
+.review-sources h2 { font-size: 1.15rem; margin: 0; }
+.review-sources ol { padding-inline-start: 1.65em; margin: 0; }
+.review-sources li { padding: .55em .4em; color: var(--ink-2); font-size: .92rem; }
+.review-sources li:target, [data-review-evidence]:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+.review-sources [data-review-source="pending"] { border-left: 3px solid var(--signal); }
+
+/* ───────── 4. 章节与标题阶梯 ───────── */
+.review-chapter { padding-block: var(--s6); border-bottom: 1px solid var(--rule); }
+.review-chapter > :first-child { margin-top: 0; }
+
+.review-chapter h2 {
+  margin: 0 0 var(--s4);
+  font: 720 clamp(1.45rem, 2.5vw, 1.95rem)/1.34 var(--text-font);
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+.review-chapter h3 {
+  margin: var(--s6) 0 var(--s3);
+  padding-left: var(--s3);
+  border-left: 4px solid var(--accent);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.review-chapter h4 {
+  margin: var(--s5) 0 var(--s2);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.review-chapter :is(p, li) { max-width: var(--measure); }
+.review-chapter p { margin-block: 0 var(--s4); }
+.review-chapter :is(ul, ol) { margin-block: 0 var(--s4); padding-inline-start: 1.4em; }
+.review-chapter li { margin-block: 2px; }
+.review-chapter li > :is(ul, ol) { margin-block: 2px; }
+.review-source { margin-block: 0 var(--s5); color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+/* ───────── 5. 重点系统 ───────── */
+/* 荧光笔：只压住下半行，不撑开行距 */
+mark,
+.review-key {
+  padding: 0 .12em;
+  border-radius: 2px;
+  background: linear-gradient(transparent 54%, var(--mark) 54%);
+  color: inherit;
+  font-weight: 650;
+}
+.review-key-solid { padding: 1px 6px; border-radius: 3px; background: var(--mark); font-weight: 700; }
+.review-chapter strong { font-weight: 700; }
+
+/* 语义块：考点 / 易错 / 定义 / 方法 */
+.review-callout,
+.review-note {
+  --tone: var(--accent);
+  --tone-wash: var(--accent-wash);
+  margin-block: var(--s5);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--tone);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--tone-wash);
+}
+.review-callout > :first-child,
+.review-note > :first-child { margin-top: 0; }
+.review-callout > :last-child,
+.review-note > :last-child { margin-bottom: 0; }
+.review-callout.is-exam { --tone: var(--accent); --tone-wash: var(--accent-wash); }
+.review-callout.is-trap {
+  --tone: var(--danger);
+  --tone-wash: var(--danger-wash);
+  background-image: repeating-linear-gradient(-45deg, rgba(143, 31, 31, .055) 0 6px, transparent 6px 14px);
+}
+.review-callout.is-trap .review-callout-label::before { content: "⚠ "; }
+.review-callout.is-trap[data-label]::before { content: "⚠ " attr(data-label); }
+.review-callout.is-def { --tone: var(--ink-2); --tone-wash: var(--tint-1); }
+.review-callout.is-method { --tone: var(--cool); --tone-wash: var(--cool-wash); }
+.review-callout :is(p, li),
+.review-note :is(p, li) { max-width: 46em; }
+
+.review-callout-label,
+.review-callout[data-label]::before {
+  display: inline-block;
+  margin: 0 var(--s2) var(--s2) 0;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--tone);
+  color: #fff;
+  font: 700 .76rem/1.7 var(--text-font);
+  letter-spacing: .08em;
+  vertical-align: .08em;
+}
+.review-callout[data-label]::before { content: attr(data-label); }
+
+/* 图/表按章自动编号：给 figure 或 .review-table 加 is-numbered 才启用，题注里不要重复写编号 */
+:is([data-review-section], .review-chapter) { counter-increment: review-chapter; counter-reset: review-figure review-table review-question; }
+.review-figure.is-numbered { counter-increment: review-figure; }
+.review-table.is-numbered { counter-increment: review-table; }
+
+/* ───────── 6. 表格 ───────── */
+.review-table { margin-block: var(--s5); overflow-x: auto; max-width: 100%; overflow-wrap: normal; }
+.review-table tr > * { min-width: 5em; }
+.review-table tr > :first-child { min-width: 6.5em; }
+.review-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  text-align: start;
+}
+.review-table caption {
+  caption-side: top;
+  padding: 0 0 var(--s2);
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.6;
+  text-align: start;
+}
+.review-table :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+  line-height: 1.6;
+}
+.review-table thead th {
+  background: var(--tint-1);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+}
+.review-table tbody th[scope="row"] { font-weight: 650; }
+.review-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.review-table tfoot :is(th, td) { border-top: 2px solid var(--ink); background: var(--tint-1); font-weight: 700; }
+.review-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.review-table .unit { color: var(--muted); font-size: .85em; }
+.review-table tr.is-total :is(th, td) { border-top: 2px solid var(--ink); background: var(--tint-1); font-weight: 700; }
+.review-table tr.is-subtotal :is(th, td) { border-top: 1px solid var(--rule-strong); font-weight: 650; }
+.review-table tr.is-group :is(th, td) { background: var(--tint-2); font-weight: 700; }
+.review-table.is-zebra tbody tr:nth-child(even):not(.is-total, .is-subtotal, .is-group) :is(th, td) { background: var(--paper); }
+.review-table.is-fixed-key tr > :first-child { position: sticky; left: 0; background-color: var(--surface); box-shadow: 1px 0 var(--rule); z-index: 1; }
+.review-table.is-fixed-key thead tr > :first-child { z-index: 2; background: var(--tint-1); }
+.review-table.is-compact :is(th, td) { padding: 6px 10px; }
+.review-table.is-sticky thead th { position: sticky; top: 0; z-index: 1; }
+.review-table tbody tr:hover :is(th, td) { background: var(--tint-1); }
+.review-table.is-numbered caption::before { content: "表 " counter(review-chapter) "-" counter(review-table) "　"; font-weight: 700; color: var(--accent-dark); }
+.review-table.is-numbered caption[data-review-number]::before { content: "表 " attr(data-review-number) "　"; }
+
+/* ───────── 7. 图、照片、地图 ───────── */
+.review-chapter figure,
+.review-figure {
+  margin: var(--s5) 0;
+  padding: var(--s4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.review-figure > :is(img, svg, canvas, picture, .review-figure-frame),
+.review-figure :is(picture, .review-figure-frame, .photo-wrap) > :is(img, svg, canvas, picture) {
+  display: block;
+  width: min(100%, var(--plate-width, 560px));
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+.review-figure:is(.is-wide,.is-photo,.is-scan) { --plate-width: 100%; }
+.review-figure:is(.is-photo,.is-scan) img { width: auto; max-height: min(76vh, 940px); }
+.review-figure .review-figure-frame { overflow: auto; }
+.review-figure .review-figure-frame > :is(img,svg,canvas) { width: 100%; min-width: var(--plate-min, 0px); }
+.review-figure .review-figure-frame > svg { max-width: none; }
+.review-figure.is-scan { padding: var(--s3); }
+.review-figure.is-map { padding: var(--s2); }
+.review-figure.is-map figcaption { padding: 12px 10px 6px; }
+.review-chapter figure figcaption,
+.review-figure figcaption {
+  display: flow-root;
+  overflow-wrap: anywhere;
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: .93rem;
+  line-height: 1.65;
+}
+.review-figure figcaption .source,
+.review-figure .source { display: block; margin-top: var(--s1); color: var(--muted); font-size: .83rem; }
+.review-figure.is-photo { padding: 0; }
+.review-figure.is-photo figcaption, .review-figure.is-rubbing figcaption { margin-top: 0; padding: var(--s3) var(--s4); }
+.review-figure.is-rubbing { max-width: 420px; padding: 0; }
+.review-figure.is-rubbing > :is(img, picture, .review-figure-frame) { width: 100%; }
+.photo-wrap .scale-bar {
+  display: block; width: fit-content; margin: var(--s2) auto; padding: 2px 8px;
+  background: var(--ink); color: #fff; font: 600 .85rem/1.6 var(--mono-font);
+}
+.review-figure.is-numbered figcaption::before {
+  content: "图 " counter(review-chapter) "-" counter(review-figure) "　";
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.review-figure.is-map { background: var(--surface); }
+.review-figure.is-numbered figcaption[data-review-number]::before { content: "图 " attr(data-review-number) "　"; }
+.review-back-nav { display: none; }
+.review-figure .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: var(--s3);
+  color: var(--ink-2);
+  font-size: .85rem;
+}
+.review-figure .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 1px solid var(--rule-strong); border-radius: 2px; vertical-align: -1px; }
+
+/* ───────── 8. 公式与推导 ───────── */
+.review-math {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s3) var(--s4);
+  margin-block: var(--s5);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--cool);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  overflow-x: auto;
+}
+.review-math > .review-math-body { justify-self: safe center; white-space: nowrap; overflow-wrap: normal; font-size: 1.14rem; line-height: 1.7; }
+.review-math:not(:has(> .review-math-no)) { grid-template-columns: 1fr; }
+.review-reading :is(.review-math, .review-derive) math { font-family: "STIX Two Math","Cambria Math",math; padding-block: .18em; }
+.review-math > .review-math-flow {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: safe center;
+  gap: .75em .55em; font-size: 1.16rem; min-width: 0; grid-column: 1 / -1;
+}
+/* WebKit 会把直接设为 width:max-content 的 MathML 主盒压到小于算式的宽度。 */
+.review-math-flow > math { flex: 0 0 auto; width: auto; min-width: max-content; }
+.review-reader form[data-review-media-blocked] [data-review-feedback] {
+  background: var(--danger-wash); color: var(--danger); font-weight: 650;
+}
+.review-math > .review-math-no { color: var(--muted); font-variant-numeric: tabular-nums; }
+.review-math.is-boxed { background: var(--cool-wash); }
+.review-math-vars {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px var(--s3);
+  margin: 0;
+  padding-top: var(--s3);
+  border-top: 1px dashed var(--rule);
+  color: var(--ink-2);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.review-math-vars dt { font-weight: 700; }
+.review-math-vars dd { margin: 0; }
+
+.review-derive {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: safe center;
+  align-items: baseline;
+  column-gap: .4em;
+  row-gap: .3em;
+  margin-block: var(--s5);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--cool);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  overflow-x: auto;
+}
+.review-derive .derive-eq { color: var(--cool); font-weight: 700; }
+.review-derive .derive-body { line-height: 1.7; }
+.review-derive .derive-note { grid-column: 1 / -1; color: var(--muted); font-size: .86rem; }
+
+/* 时间线与步骤流：通用时序、流程、谱系用这两个结构，不要用图片堆 */
+.review-timeline {
+  margin: var(--s5) 0;
+  padding: 0 0 0 var(--s5);
+  border-left: 2px solid var(--rule-strong);
+  list-style: none;
+}
+.review-timeline li { position: relative; margin: 0 0 var(--s4); padding-left: var(--s3); max-width: var(--measure); }
+.review-timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s5) - 6px);
+  top: .55em;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.review-timeline .time { display: block; color: var(--accent-dark); font-size: .9rem; font-weight: 700; }
+
+.review-steps { margin: var(--s5) 0; padding: 0; list-style: none; counter-reset: review-step; display: grid; gap: var(--s3); }
+.review-steps li {
+  position: relative;
+  counter-increment: review-step;
+  max-width: var(--measure);
+  padding: var(--s3) var(--s4) var(--s3) 52px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.review-steps li::before {
+  content: counter(review-step);
+  position: absolute;
+  inset: var(--s3) auto auto var(--s4);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cool);
+  color: #fff;
+  font: 700 .85rem/1 var(--text-font);
+}
+
+/* ───────── 9. 控件 ───────── */
+.review-reader :is(button, input, select, textarea) { font: inherit; accent-color: var(--accent); }
+.review-reader :is(button, input[type="search"], input[name="response"], select, textarea) {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.review-reader button { cursor: pointer; font-weight: 650; transition: background-color .12s, border-color .12s; }
+.review-reader button:hover { background: var(--tint-1); border-color: var(--ink); }
+.review-reader button:active { transform: translateY(1px); }
+.review-reader button:disabled { opacity: .55; cursor: not-allowed; }
+.review-reader button[type="submit"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.review-reader button[type="submit"]:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.review-reader button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.review-reader button.is-quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.review-reader button.is-quiet:hover { background: var(--tint-1); color: var(--ink); }
+.review-reader input[type="search"] { width: min(100%, 22rem); }
+.review-reader [data-review-status] { color: var(--muted); font-size: .92rem; }
+.review-reader [data-review-status]:empty { display: none; }
+.review-reader [hidden] { display: none !important; }
+.review-print-key { display: none; }
+
+/* ───────── 10. 题目 ───────── */
+.review-exercise, .review-exam { counter-reset: review-question; }
+.review-reader form[data-review-question] {
+  position: relative;
+  counter-increment: review-question;
+  margin-block: var(--s4);
+  padding: var(--s4) var(--s5) var(--s4) 56px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.review-reader form[data-review-question]::before {
+  content: counter(review-question);
+  position: absolute;
+  inset: var(--s4) auto auto var(--s4);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--tint-1);
+  color: var(--accent-dark);
+  font: 700 .92rem/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+.review-reader form[data-review-question][data-review-number]::before {
+  content: attr(data-review-number); width: auto; min-width: 26px; padding-inline: 2px;
+}
+.review-reader form[data-review-question][data-review-nonum] { padding-inline-start: var(--s5); }
+.review-reader form[data-review-question][data-review-nonum]::before { content: none; }
+.review-reader form[data-review-question] fieldset { margin: 0; padding: var(--s2) 0; border: 0; min-inline-size: 0; }
+.review-reader form[data-review-question] legend { padding: 0; font-weight: 650; line-height: 1.7; }
+.review-reader form[data-review-question] label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  margin-block: 2px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  line-height: 1.65;
+}
+.review-reader form[data-review-question] label:hover { background: var(--tint-1); }
+.review-reader form[data-review-question] label input { margin-top: .45em; flex: none; }
+.review-reader form[data-review-question] label.review-entry {
+  padding: 0; border: 0; flex-wrap: wrap; align-items: center; cursor: text;
+  color: var(--ink-2); font-size: .94rem; background: transparent;
+}
+.review-reader .review-entry input[name="response"] {
+  width: min(100%, 18rem); min-width: 0; margin: 0; font-size: 1rem; font-variant-numeric: tabular-nums;
+}
+.review-entry [data-review-unit] { color: var(--accent-dark); font-weight: 600; }
+.review-reader input[name="response"]:disabled { opacity: 1; color: var(--ink-2); background: var(--tint-1); }
+.review-reader textarea[data-review-work] {
+  display: block; margin-top: .4rem; resize: vertical; width: 100%; min-height: 6em;
+  line-height: 1.6; font-size: 1rem;
+}
+.review-rubric { border: 1px solid var(--rule); border-radius: var(--radius); padding: 6px 14px; margin: 1em 0; min-width: 0; }
+.review-rubric legend { font-size: .92rem; font-weight: 700; color: var(--accent-dark); }
+.review-rubric label {
+  display: flex; gap: .65em; align-items: baseline; cursor: pointer; padding: 8px 0;
+  min-height: 44px; line-height: 1.65;
+}
+.review-rubric label + label { border-top: 1px solid var(--rule); }
+.review-rubric input { flex: none; width: 1em; height: 1em; margin: 0; }
+.review-rubric output { display: block; margin: 6px 0; color: var(--accent-dark); font-size: .92rem; }
+.review-reader form[data-review-question] label:has(input:checked) {
+  background: var(--accent-wash);
+  border-left-color: var(--accent);
+  font-weight: 650;
+}
+.review-reader form[data-review-question] :is(button, [data-review-feedback]) { margin-top: var(--s2); }
+.review-reader form[data-review-question] button.review-zoom { margin-top: 0; }
+.review-reader a[data-review-when] {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-dark);
+  font-size: .94rem; font-weight: 650; text-underline-offset: .2em;
+}
+.review-reader form[data-review-question] .review-figure { margin-block: var(--s3); }
+.review-reader form[data-review-question] .review-figure > svg { min-width: 0; }
+
+.review-reader [data-review-feedback] {
+  display: block;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.6;
+}
+.review-reader [data-review-feedback]:empty { display: none; }
+form[data-review-state="correct"] [data-review-feedback] { background: var(--ok-wash); color: var(--ok); font-weight: 650; }
+form[data-review-state="correct"] [data-review-feedback]::before { content: "✓ "; }
+form[data-review-state="wrong"] [data-review-feedback] { background: var(--danger-wash); color: var(--danger); font-weight: 650; }
+form[data-review-state="wrong"] [data-review-feedback]::before { content: "✗ "; }
+form[data-review-state="empty"] [data-review-feedback] { background: var(--tint-1); color: var(--ink-2); }
+form[data-review-state="empty"] [data-review-feedback]::before { content: "！ "; }
+form[data-review-state="correct"] { border-color: var(--ok); }
+form[data-review-state="wrong"] { border-color: var(--danger); }
+
+.review-reader [data-review-explanation] {
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--rule-strong);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--tint-1);
+  font-size: .95rem;
+  line-height: 1.75;
+}
+.review-reader [data-review-explanation]::before {
+  content: "解析";
+  display: block;
+  margin-bottom: var(--s1);
+  color: var(--muted);
+  font: 700 .76rem/1.6 var(--text-font);
+  letter-spacing: .1em;
+}
+.review-reader [data-review-explanation] > :first-child { margin-top: 0; }
+.review-reader [data-review-explanation] > :last-child { margin-bottom: 0; }
+
+.review-reader [data-review-hint] { margin-top: var(--s3); }
+.review-reader [data-review-hint] summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+.review-reader [data-review-hint] summary::-webkit-details-marker { display: none; }
+.review-reader [data-review-hint] summary::before { content: "▸"; color: var(--accent); }
+.review-reader [data-review-hint][open] summary::before { content: "▾"; }
+.review-reader [data-review-hint] > :not(summary) {
+  margin-top: var(--s2);
+  padding: var(--s3) var(--s4);
+  border-left: 3px solid var(--rule-strong);
+  background: var(--tint-1);
+}
+
+/* 知识点诊断、错题本、收藏 */
+.review-reader :is([data-review-topics], [data-review-saved], [data-review-mistakes]) { margin: 0; padding: 0; list-style: none; }
+.review-reader :is([data-review-topics], [data-review-saved], [data-review-mistakes]) li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.review-reader :is([data-review-topics], [data-review-saved], [data-review-mistakes]) li:last-child { border-bottom: 0; }
+.review-reader :is([data-review-topics], [data-review-saved], [data-review-mistakes]) li a {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: inherit;
+}
+.review-reader :is([data-review-topics], [data-review-saved], [data-review-mistakes]) li a:hover { color: var(--accent-dark); background: none; text-decoration: underline; }
+.review-reader [data-review-mistakes] li a { color: var(--danger); }
+.review-reader [data-review-mistakes] li a + a { color: var(--cool); text-decoration: underline; }
+.review-reader :is([data-review-saved], [data-review-mistakes], [data-review-topics], [data-review-result]) {
+  overflow-wrap: anywhere;
+}
+.review-backup { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s3) 0; }
+.review-reader .review-backup :is(button, label) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font: 600 .88rem/1.4 var(--text-font);
+  cursor: pointer;
+}
+.review-backup label:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.review-backup input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+.review-reader .review-backup :is(button, label):hover { background: var(--tint-1); }
+.review-reader [data-review-result] {
+  margin-block: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-inline-start: 4px solid var(--cool);
+  background: var(--cool-wash);
+  font-variant-numeric: tabular-nums;
+}
+.review-reader [data-review-result] ul { margin: var(--s2) 0 0; }
+.review-rating { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+[data-review-self] + [data-review-self] { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.review-reader [data-review-choice-feedback] {
+  padding: var(--s2) var(--s3);
+  border-inline-start: 3px solid var(--cool);
+  background: var(--cool-wash);
+}
+.review-reader [data-review-topics] li > :last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ───────── 11. 学习组件 ───────── */
+/* 术语：点状下划线，展开或悬停时变荧光底 */
+.review-reader button[data-review-term] {
+  display: inline;
+  min-height: 0;
+  padding: 0 .1em;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: .1em;
+  text-underline-offset: .24em;
+}
+.review-reader button[data-review-term]:hover,
+.review-reader button[data-review-term][aria-expanded="true"] {
+  background: var(--mark);
+  text-decoration-style: solid;
+}
+.review-definition {
+  display: inline-block;
+  inline-size: min(100%, 34em);
+  margin: .4em 0;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  vertical-align: middle;
+  font-size: .95rem;
+  line-height: 1.75;
+}
+
+.review-exercise,
+.review-exam {
+  margin-block: var(--s6);
+  padding: clamp(14px, 3vw, var(--s5));
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.review-exam { border-top-color: var(--accent); }
+
+.review-answer { margin-top: var(--s3); }
+.review-answer summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  width: fit-content;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent-dark);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.review-answer summary::-webkit-details-marker { display: none; }
+.review-answer summary::before { content: "▸"; color: var(--accent); }
+.review-answer[open] summary::before { content: "▾"; }
+.review-answer summary:hover { background: var(--tint-1); border-color: var(--ink); }
+.review-answer[open] summary { background: var(--tint-1); border-color: var(--ink); }
+.review-answer-body {
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--accent-wash);
+  line-height: 1.8;
+}
+.review-answer-body > :first-child { margin-top: 0; }
+.review-answer-body > :last-child { margin-bottom: 0; }
+
+.review-exam-tools { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-block: var(--s4); }
+.review-clock {
+  min-width: 5ch;
+  font: 700 clamp(1.5rem, 4vw, 2rem)/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+[data-review-exam-phase="elapsed"] .review-clock { color: var(--danger); }
+[data-review-exam-status] { color: var(--muted); font-size: .92rem; }
+
+/* 顶部阅读进度条（由 review-enhance.js 注入） */
+.review-progressbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.review-progressbar > i {
+  display: block;
+  height: 100%;
+  width: calc(var(--review-scroll, 0) * 100%);
+  background: var(--accent);
+  transition: width .12s linear;
+}
+
+/* 快捷键帮助 */
+.review-help {
+  margin-block: var(--s4);
+  padding: var(--s3) var(--s4);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .9rem;
+}
+.review-help kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--tint-1);
+  font: 600 .85em/1.5 var(--mono-font);
+}
+
+/* ───────── 12. 窄屏 ───────── */
+/* 大图保留原始节点和比例，正文的图注与取景区分离。 */
+.review-figure .review-zoomable { cursor: zoom-in; }
+.review-figure button.review-zoom {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  float: right; margin: 0 0 var(--s1) var(--s3); font: 650 .88rem/1.25 var(--text-font);
+  padding: 0 13px; border-color: var(--rule-strong); color: var(--accent-dark);
+}
+.review-figure button.review-zoom:hover { background: var(--accent-wash); border-color: var(--accent); }
+.review-figure.is-unavailable::before { content: '图片未能载入，请对照图注与原件。'; display: block; padding: var(--s3); color: var(--danger); }
+.review-viewing { overflow: hidden; }
+.review-viewer {
+  width: min(96vw, 1800px); height: 94vh; height: 94dvh;
+  max-width: 100vw; max-height: 100dvh; padding: 0;
+  border: 0; border-radius: 14px; background: var(--surface);
+  color: var(--ink); box-shadow: 0 12px 80px #081a3544; overflow: hidden;
+}
+.review-viewer::backdrop { background: rgb(11 28 44 / 82%); }
+.review-viewer[open] { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; }
+.review-viewer-head, .review-viewer-tools { display: flex; min-width: 0; align-items: center; gap: 8px; padding: 9px 16px; }
+.review-viewer-head { justify-content: space-between; border-bottom: 1px solid var(--rule); }
+.review-viewer-head strong { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1rem; }
+.review-viewer-head button { flex: none; }
+.review-viewer-head span { flex: none; margin-left: auto; color: var(--muted); font-size: .81rem; }
+.review-viewer-tools { justify-content: center; border-top: 1px solid var(--rule); }
+.review-viewer-tools output { min-width: 5.3ch; text-align: center; font: 600 .92rem/1 var(--mono-font); }
+.review-viewer button { min-width: 44px; white-space: nowrap; font: 650 .94rem/1 var(--text-font); }
+.review-viewer :is([data-view="out"], [data-view="in"]) { font-size: 1.2rem; padding: 0; color: var(--accent-dark); }
+.review-viewer button[data-view="close"] { border-color: transparent; background: var(--tint-1); }
+.review-stage {
+  display: flex; align-items: flex-start; min-width: 0; min-height: 0; overflow: auto;
+  overscroll-behavior: contain; background: var(--paper); user-select: none; -webkit-user-select: none;
+}
+.review-stage:focus-visible { outline-offset: -3px; }
+.review-stage > .review-zoomable { display: block; margin: auto; flex: none; width: var(--view-width) !important; height: auto !important; max-width: none !important; max-height: none !important; background: var(--surface); }
+.review-stage picture > img { display: block; width: 100%; max-width: none; height: auto; max-height: none; }
+.review-stage.is-movable { cursor: grab; }
+.review-stage.is-movable:active { cursor: grabbing; }
+@media screen {
+  pre[data-review-overflow] { box-shadow: inset -4px 0 #8acdd7; }
+  [data-review-overflow]:not(pre)::before {
+    content: '左右滑动查看'; display: block; position: sticky; left: 0; width: max-content;
+    padding: 2px 6px; margin-bottom: 6px; border-radius: 4px;
+    font: 500 .78rem/1.6 var(--text-font); background: var(--cool-wash); color: var(--cool); grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1120px) {
+  .review-chapter .review-pair { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 900px) {
+  body { font-size: 16px; }
+  .review-shell { grid-template-columns: minmax(0, 1fr); width: calc(100% - 28px); gap: var(--s4); padding-top: var(--s4); }
+  .review-toc { position: static; max-height: none; padding: 0; border: 0; }
+  .review-toc nav { max-height: 12em; overflow: auto; }
+  .review-toc .toc-brand { margin: 0 0 var(--s3); font-size: 1rem; }
+  .review-toc .toc-nav { display: flex; overflow-x: auto; max-height: none; margin-block: var(--s2); gap: 6px; }
+  .review-toc .toc-nav a { flex: none; border: 0; border-radius: 6px; white-space: nowrap; padding-inline: 12px; }
+  .review-toc .toc-nav a span { display: none; }
+  .review-toc .toc-nav a[aria-current] { box-shadow: inset 0 -3px var(--accent); }
+  .review-chapter .review-back-nav { display: flex; align-items: center; justify-content: end; margin-left: auto; min-height: 44px; width: fit-content; gap: 5px; text-decoration: none; font-size: .91rem; color: var(--accent-dark); }
+  .review-toc details { margin-block: var(--s1); }
+  .review-toc .toc-help { display: none; }
+  .review-reader form[data-review-question] { padding-inline-start: 48px; }
+  .review-math { grid-template-columns: 1fr; }
+  .review-math > .review-math-no { justify-self: end; }
+  .review-math, .review-derive, .review-reading pre { padding-inline: var(--s3); }
+  .review-table :is(th, td) { padding: 9px 10px; }
+  .review-chapter { padding-block: var(--s5); }
+}
+@media (max-width: 620px) {
+  .review-reader form[data-review-question]:has(figure) { padding: 12px; }
+  .review-reader form[data-review-question]:has(figure):not([data-review-nonum]) legend { padding-left: 36px; }
+  .review-reader form[data-review-question]:has(figure) [data-review-explanation] { padding: 8px; }
+  .review-reader form[data-review-question]:has(figure) .review-figure { padding: 6px; }
+  .review-viewer { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
+  .review-viewer-tools { gap: 3px; padding: 6px 3px max(6px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+  .review-viewer-head { padding: max(6px, env(safe-area-inset-top)) 9px 6px; }
+  .review-viewer-tools button { padding-inline: 5px; font-size: .85rem; }
+  .review-viewer-tools output { font-size: .83rem; }
+  .review-chapter figure.review-figure { padding: 9px; margin-block: var(--s4); }
+  .review-chapter .review-pair > figure { margin: 0; }
+  .review-reader .review-figure figcaption { padding: 9px 3px 2px; }
+  .review-figure .review-zoom { margin-left: 6px; }
+  .review-chapter .review-figure.is-map { margin-inline: -8px; padding: 4px; }
+  .review-figure .source { font-size: .81rem; }
+  .review-figure button.review-zoom { padding-inline: 9px; }
+  .review-reader fieldset { padding-inline: 0; }
+}
+
+/* ───────── 13. 打印 ───────── */
+@media print {
+  .review-reader[data-review-sheets] .review-chapter + .review-chapter,
+  .review-reader .review-print-key { break-before: page; }
+  .review-reader .review-print-key { display: block; }
+  .review-reader:has([data-review-exam-phase="running"]) .review-print-key { display: none; }
+  .review-print-key dt { margin-top: 1em; font-weight: 700; }
+  .review-print-key dd { margin: 0; }
+  .review-reader[data-review-sheets] .review-chapter { line-height: 1.65; }
+  .review-reader[data-review-sheets] .review-chapter .review-pair {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 5mm; margin-block: 3mm;
+  }
+  .review-reader[data-review-sheets] .review-chapter .review-pair > figure { margin: 0; }
+  .review-reader[data-review-sheets] .review-reading .review-route { padding-block: 4px; margin-bottom: 8pt; }
+  .review-reader[data-review-sheets] .review-chapter .review-math { margin-block: 8pt; }
+  .review-reader[data-review-sheets] .review-exam-tools { display: none; }
+  .review-reader[data-review-sheets] .review-chapter :is(.review-figure, form) { margin-block: 8pt; }
+  .review-reader[data-review-sheets] .review-chapter [data-review-self] > label { display: block; }
+  .review-reader[data-review-sheets] .review-chapter [data-review-self] > label::after {
+    content: ""; display: block; margin-block: 4mm; height: 44mm; border: 1px solid #9aa8b4;
+  }
+  .review-reader[data-review-sheets] textarea[data-review-work] { display: none; }
+  .review-reader textarea[data-review-work] { visibility: hidden; }
+  .review-reader .review-rubric output { display: none; }
+  .review-chapter .review-route { break-after: avoid; }
+  .review-viewer, .review-figure button.review-zoom { display: none !important; }
+  .review-chapter .review-pair { display: block; }
+  .review-chapter .review-pair > figure { margin-block: 10pt; }
+  .review-figure :is(img, svg, canvas, picture), .review-figure .review-figure-frame > :is(img, svg, canvas) {
+    min-width: 0 !important; max-width: 100% !important; max-height: var(--plate-print-height, 185mm) !important;
+    height: auto !important; object-fit: contain; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .review-figure .review-figure-frame { overflow: visible; }
+  .review-reader :is(.review-table, .review-math, .review-derive, pre) { overflow: visible; max-height: none; }
+  .review-reader .review-table { break-inside: auto; }
+  .review-table thead { display: table-header-group; }
+  .review-reader .review-table :is(td,th) { position: static; min-width: 0; padding: 4pt; font-size: 9.5pt; overflow-wrap: anywhere; box-shadow: none; }
+  .review-table .num { white-space: normal; }
+  .review-reader .review-reading pre { background: #fff; color: #000; border: 1px solid #888; font-size: 9.5pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .review-derive, .review-math { grid-template-columns: auto minmax(0,1fr); padding: 7pt; }
+  .review-math { display: block; }
+  .review-math > .review-math-body, .review-derive > * { white-space: normal; overflow-wrap: anywhere; }
+  .review-math .review-math-no { text-align: right; }
+  .review-reader .review-figure.is-unavailable::before { display: block; }
+  .review-reader [data-review-section][data-review-filtered][hidden] { display: block !important; }
+  .review-reader :is(.review-backup, .review-rating, .review-back-nav) { display: none; }
+  body { color: #000; background: #fff; font-size: 11pt; }
+  .review-shell { display: block; width: 100%; padding: 0; }
+  .review-toc,
+  .review-progressbar,
+  .review-reader :is(button:not([data-review-term]), [data-review-status], [data-review-feedback], [data-review-topics], [data-review-saved], [data-review-mistakes], input[type="search"]) { display: none; }
+  .review-reader button[data-review-term] { display: inline; color: inherit; font: inherit; font-weight: bold; padding: 0; text-decoration: none; }
+  .review-reader [data-review-self] { break-inside: avoid; }
+  .review-reader :is(details.review-answer, details[data-review-hint]) > summary,
+  .review-reader .exam-note { display: none; }
+  .review-reader .review-timeline { margin-inline-start: 6px; }
+  .review-opening { padding-bottom: 12pt; border-bottom: 1pt solid #000; }
+  .review-opening::before { display: none; }
+  .review-chapter :is(h2, h3, h4) { break-after: avoid; break-inside: avoid; }
+  .review-chapter h2 .subject { display: inline; margin-right: 1em; }
+  .review-chapter h2 { font-size: 17pt; }
+  .review-reader .review-callout[data-label]::before,
+  .review-reader .review-callout-label { background: transparent; color: #152d43; padding: 0; font-size: 10pt; }
+  .review-reader .review-chapter p { widows: 2; orphans: 2; }
+  .review-chapter { padding-block: 10pt; }
+  .review-chapter figure.review-figure { margin-block: 9pt; padding: 6pt; }
+  .review-chapter figure.review-figure figcaption { margin-top: 6pt; padding: 5pt 0 0; font-size: 10pt; }
+  .review-math .review-math-no { display: block; }
+  .review-chapter :is(figure, tr, form, .review-callout, .review-note, .review-table, .review-math, .review-derive) { break-inside: avoid; }
+  .review-reader form[data-review-question],
+  .review-exercise,
+  .review-exam,
+  .review-callout,
+  .review-note,
+  .review-table table,
+  .review-figure,
+  .review-math,
+  .review-derive { border-color: #000; background: transparent; }
+  .review-exam-tools, [data-review-exam-status] { display: none; }
+}
+/* ───────── 14. 教辅内页。章题和局部栏式独立，未标注的旧章仍按原样排。 ───────── */
+[data-review-layout="map"], .review-aside, .review-framework {
+  --press: var(--map-blue); --wash: var(--map-tint);
+}
+[data-review-layout="gloss"], .review-parallel {
+  --press: var(--gloss); --wash: var(--gloss-tint);
+}
+[data-review-layout="practice"], .review-columns {
+  --press: var(--practice); --wash: var(--practice-tint);
+}
+/* 不改章级 --accent，学科 SVG 可能引用它。控件独立着色。 */
+.review-chapter[data-review-layout="map"] { --press-dark: #004c6c; }
+.review-chapter[data-review-layout="gloss"] { --press-dark: #005254; }
+.review-chapter[data-review-layout="practice"] { --press-dark: #85223a; }
+.review-chapter[data-review-layout] {
+  --action-ink: var(--press); --action-wash: var(--wash);
+}
+.review-chapter[data-review-layout] :where(button:not(.review-zoom), summary, a:not(svg *), [data-review-unit]) {
+  --accent: var(--action-ink); --accent-dark: var(--press-dark); --accent-wash: var(--action-wash);
+}
+@media screen {
+  body.review-reader:has(.review-chapter[data-review-layout]) { background: var(--surface); }
+  .review-reading { container: reading / inline-size; }
+  .review-chapter[data-review-layout] { border-bottom-color: var(--rule-strong); }
+  .review-chapter[data-review-layout] > .review-source { max-width: none; }
+  .review-chapter[data-review-layout] > .review-cite {
+    padding-block: .6em; border-block-start: 1px dotted var(--rule-strong);
+  }
+  .review-chapter[data-review-layout] .review-callout {
+    padding: .65em .9em; background: var(--surface);
+    border: 1px solid var(--tone); border-left-width: 3px;
+  }
+  .review-chapter[data-review-layout] .review-callout.is-trap { border-style: dashed; border-left-style: solid; }
+  .review-chapter[data-review-layout] .review-callout-label,
+  .review-chapter[data-review-layout] .review-callout[data-label]::before { border-radius: 1px; }
+}
+.review-chapter[data-review-layout] :where(p:not([class],[role]), p.review-aside, blockquote, .review-prose, .q-stem) {
+  color: var(--book-ink); font-family: var(--book-font);
+  font-variant-numeric: tabular-nums; line-break: strict;
+}
+.review-chapter[data-review-layout] > p:not([class],[role]),
+.review-chapter[data-review-layout] .review-prose > p { max-width: 40em; }
+.review-chapter[data-review-layout] .review-prose > p:not([class]) {
+  text-indent: 2em; text-align: justify; margin-block: 0 .48em;
+}
+.review-chapter[data-review-layout="gloss"] > .review-prose > p { margin-inline: auto; }
+.review-prose :is(button,.review-definition) { text-indent: 0; text-align: start; }
+.review-phrase { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.review-chapter[data-review-layout] blockquote:lang(en) { text-wrap: balance; }
+.review-chapter[data-review-layout] :is(h2,h3,h4) { color: var(--book-ink); font-family: var(--text-font); }
+.review-chapter[data-review-layout] h2 .subject {
+  color: var(--press); letter-spacing: .07em; margin: 0 0 .6em;
+  padding-bottom: .35em; border-bottom: 1px solid; text-align: start;
+}
+.review-folio {
+  display: inline-block; font: italic 800 1.75em/1.1 Arial,sans-serif;
+  letter-spacing: -.05em; vertical-align: -.06em; font-variant-numeric: tabular-nums;
+}
+.review-chapter[data-review-layout] h3 {
+  border: 0; padding: 0; line-height: 1.55; font-size: 1.18em;
+}
+.review-chapter[data-review-layout] :is(.review-math,.review-derive,.review-figure,.review-callout,.review-note) {
+  border-radius: 2px;
+}
+.review-chapter[data-review-layout] .review-table thead th {
+  background: var(--wash); border-bottom: 1px solid var(--press);
+}
+.review-chapter[data-review-layout] .review-route { color: var(--press); font-size: .9em; }
+.review-chapter[data-review-layout] .review-route li::before { color: inherit; }
+
+/* 蓝黑讲解。保留原有序号，长步骤可换行，装饰仅占行尾空位。 */
+[data-review-layout="map"] h2 .subject, [data-review-layout="map"] h3 {
+  display: flex; align-items: center; gap: .7em;
+}
+[data-review-layout="map"] h2 .subject::after {
+  content: ""; width: 4em; height: .47em; margin-inline-start: auto;
+  background: repeating-linear-gradient(-60deg, currentColor 0 1px, transparent 1px 4px);
+}
+[data-review-layout="map"] h2 .review-folio {
+  padding: .06em .54em .06em .27em; color: white; background: var(--press);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .38em) 100%, 0 100%);
+}
+.review-chapter[data-review-layout="map"] h3 {
+  border-bottom: 1px solid var(--press); padding-bottom: .22em; gap: .5em;
+}
+[data-review-layout="map"] h3::before {
+  content: ""; flex: none; width: .48em; height: 1.1em; transform: skew(-14deg);
+  background: var(--press); margin-inline: .15em;
+}
+.review-chapter[data-review-layout="map"] .review-route {
+  gap: .55em 1.45em; padding-block: 0; border: 0;
+}
+.review-chapter[data-review-layout="map"] .review-route > li {
+  position: relative; padding: .25em .8em; background: var(--wash);
+  border: 1px solid var(--press); max-width: 100%;
+}
+.review-chapter[data-review-layout="map"] .review-route > li:not(:last-child)::after {
+  content: ""; width: .85em; height: .5em; position: absolute; top: calc(50% - .25em); left: calc(100% + .3em);
+  background: var(--press); clip-path: polygon(0 42%,60% 42%,60% 0,100% 50%,60% 100%,60% 58%,0 58%);
+}
+.review-pen {
+  text-decoration: underline wavy var(--map-blue) 1px; text-underline-offset: .26em;
+}
+
+/* 青黑对批。章题与页眉分开，横线退让长标题。 */
+.review-chapter[data-review-layout="gloss"] h2 { text-align: center; letter-spacing: .04em; }
+.review-chapter[data-review-layout="gloss"] h2 .subject { border-bottom: 3px double; }
+[data-review-layout="gloss"] h2 .subject::before {
+  content: ""; display: inline-block; margin: 0 .75em .08em .18em;
+  width: .58em; height: .58em; background: currentColor; transform: rotate(45deg);
+}
+.review-chapter:is([data-review-layout="gloss"],[data-review-layout="practice"]) h3 {
+  display: flex; justify-content: center; align-items: center; gap: .8em;
+  text-align: center; letter-spacing: .05em;
+}
+.review-chapter:is([data-review-layout="gloss"],[data-review-layout="practice"]) h3::before,
+.review-chapter:is([data-review-layout="gloss"],[data-review-layout="practice"]) h3::after {
+  content: ""; flex: 1 1 2em; max-width: 3.7em; height: .46em; color: var(--press);
+  background: currentColor;
+  clip-path: polygon(0 44%,86% 44%,92% 0,100% 50%,92% 100%,86% 56%,0 56%);
+}
+.review-chapter:is([data-review-layout="gloss"],[data-review-layout="practice"]) h3::after { transform: scaleX(-1); }
+
+/* 红黑习题。只给栏题、卷头和题号用红，判题状态仍由原规则控制。 */
+.review-chapter[data-review-layout="practice"] h2 {
+  padding: .55em 1.2em .65em .78em; border-left: .28em solid var(--press);
+  background: linear-gradient(124deg,transparent 86%,#b51c3912 86% 92%,transparent 92%),
+              linear-gradient(56deg,transparent 93%,#b51c3924 93%),var(--wash);
+}
+.review-chapter[data-review-layout="practice"] h2 .subject { margin: 0 0 .35em; padding: 0; border: 0; }
+.review-chapter[data-review-layout="practice"] h3 { color: var(--press); }
+.review-chapter[data-review-layout="practice"] h3::before,
+.review-chapter[data-review-layout="practice"] h3::after {
+  max-width: none; clip-path: polygon(0 44%,calc(100% - .55em) 44%,calc(100% - .55em) 0,100% 0,calc(100% - .5em) 100%,calc(100% - .55em) 56%,0 56%);
+}
+.review-chapter[data-review-layout] :is(.review-exam,.review-exercise) {
+  border: 0; border-top: 2px solid var(--practice); border-radius: 0;
+  padding: var(--s4) 0 0; margin-block: var(--s5);
+}
+.review-chapter .review-columns h4 {
+  padding: .2em .65em; color: var(--book-ink); border-left: 3px solid var(--press); background: var(--wash);
+}
+.review-reader .review-columns > form[data-review-question] {
+  margin: 0; padding-block: .6em; padding-inline-end: .8em; border-radius: 2px;
+}
+.review-chapter[data-review-layout] form[data-review-question] legend {
+  font-family: var(--book-font); color: var(--book-ink); font-weight: 700;
+}
+.review-chapter[data-review-layout] > p.review-aside:not([role]) { max-width: none; }
+.review-chapter .review-columns > [data-review-self] + [data-review-self] { margin-top: 0; }
+.review-reader .review-columns > form[data-review-question]::before {
+  border-radius: 2px; color: var(--practice); background: var(--practice-tint); top: .6em;
+}
+
+/* 一组只容纳一对。窄栏默认按文档顺序，分隔线始终跟着第二项。 */
+.review-chapter :is(.review-columns,.review-aside,.review-parallel) {
+  display: grid; grid-template-columns: minmax(0,1fr);
+  gap: .85em; margin-block: 1em; --divide: dashed; --split: 1fr 1fr;
+}
+.review-chapter .review-aside { --split: 7fr 3fr; }
+.review-chapter .review-parallel {
+  --split: 11fr 10fr; --divide: solid;
+  border-block: 1px solid var(--press); padding-block: .7em;
+}
+:is(.review-columns,.review-aside,.review-parallel) > * { min-width: 0; margin-block: 0; }
+:is(.review-columns,.review-aside,.review-parallel) > :last-child {
+  position: relative; padding-block-start: .85em; border-top: 1px var(--divide) var(--press);
+}
+.review-chapter :is(.review-columns,.review-aside,.review-parallel) > :is(div,aside,section) > :first-child { margin-top: 0; }
+.review-chapter :is(.review-columns,.review-aside,.review-parallel) > :is(div,aside,section) > :last-child { margin-bottom: 0; }
+.review-chapter .review-aside > :last-child {
+  font-size: .94em; line-height: 1.8; color: var(--press); font-family: "Kaiti SC", KaiTi, var(--book-font);
+}
+.review-chapter .review-aside > :last-child :is(.review-key-solid, mark) { color: var(--book-ink); }
+.review-chapter .review-aside > aside > p:not([class]) { color: inherit; font-family: inherit; }
+.review-chapter .review-aside > :last-child h4 { color: var(--press); border-left: 3px solid; padding-left: .5em; }
+.review-chapter .review-parallel > div > h4:first-child {
+  color: var(--press); background: var(--wash); text-align: center; padding: .2em .4em;
+}
+.review-chapter .review-parallel blockquote {
+  margin: 0; padding: 0; border: 0; background: transparent; font-size: 1.1em; line-height: 1.65;
+}
+.review-chapter .review-parallel blockquote + blockquote { margin-top: .6em; }
+.review-chapter .review-parallel + .review-parallel { margin-top: -1em; border-top: 0; }
+/* 一主多支，保持原有的上位词、分项和列表语义。 */
+.review-chapter .review-framework {
+  display: grid; grid-template-columns: minmax(0,1fr); align-items: center;
+  gap: .6em; margin-block: var(--s5); color: var(--book-ink);
+}
+.review-chapter .review-framework > :first-child {
+  margin: 0; padding: .4em .75em; font: 700 1em/1.6 var(--text-font);
+  color: var(--press); background: var(--wash); border-left: .22em solid;
+}
+.review-chapter .review-framework > ul { padding-left: 1.25em; margin: 0; min-width: 0; }
+.review-framework > ul > li::marker { color: var(--press); }
+.review-framework > ul > li > strong:first-child { color: var(--press); }
+
+/* 按实际正文宽度判断。外层侧栏、分屏及浏览器缩放都参与计算。 */
+@container reading (min-width: 43rem) {
+  .review-chapter :is(.review-aside,.review-parallel,.review-columns) {
+    grid-template-columns: var(--split); column-gap: 2.2em;
+  }
+  :is(.review-columns,.review-aside,.review-parallel) > :last-child {
+    border-top: none; padding-block-start: 0;
+  }
+  :is(.review-columns,.review-aside,.review-parallel) > :last-child::after {
+    content: ""; position: absolute; inset: 0 auto 0 -1.1em;
+    border-left: 1px var(--divide) var(--press); pointer-events: none;
+  }
+  .review-chapter .review-framework {
+    grid-template-columns: fit-content(27%) minmax(0,1fr); gap: 1.45em;
+  }
+  .review-chapter .review-framework > ul { list-style: none; padding-left: 0; }
+  .review-chapter .review-framework > ul > li {
+    position: relative; padding: .22em 0 .22em 1.2em; margin: 0; border-left: 1px solid var(--press);
+  }
+  .review-framework > ul > li::before {
+    content: ""; position: absolute; left: 0; top: 50%; width: .85em; border-top: 1px solid var(--press);
+  }
+  .review-framework > :first-child { position: relative; }
+  .review-framework > :first-child::after {
+    content: ""; position: absolute; left: 100%; top: 50%; width: 1.45em; border-top: 1px solid;
+  }
+}
+@container reading (width < 43rem) {
+  .review-chapter .review-pair { grid-template-columns: minmax(0,1fr); }
+  .review-chapter[data-review-layout] h2 { font-size: 1.4em; letter-spacing: 0; }
+  .review-chapter[data-review-layout] h3 { font-size: 1.1em; }
+  .review-chapter[data-review-layout] h2 .subject { letter-spacing: .02em; }
+  .review-chapter[data-review-layout="map"] .review-route { gap: .25em .55em; }
+  .review-chapter[data-review-layout="map"] .review-route > li {
+    background: none; border: 0; padding: 0; font-size: .98em;
+  }
+  .review-chapter[data-review-layout="map"] .review-route > li::after { display: none; }
+  .review-chapter[data-review-layout="map"] .review-route > li::before { margin-right: .32em; }
+  .review-chapter .review-aside > :last-child { background: var(--wash); padding: .55em .8em; }
+  .review-chapter .review-parallel > :last-child { border-top-style: dashed; }
+  .review-chapter[data-review-layout] h3 { gap: .4em; }
+  .review-chapter[data-review-layout] h3::before,
+  .review-chapter[data-review-layout] h3::after { flex-grow: 0; }
+}
+@media print {
+  .review-chapter[data-review-layout] { --book-ink: #000; }
+  .review-chapter[data-review-layout] h2 {
+    font-size: 16pt; margin: 0 0 7pt; padding: 0 0 3pt; background: none;
+    border: 0; border-bottom: 1pt solid var(--press);
+  }
+  .review-chapter[data-review-layout] h2 .subject {
+    display: block; padding: 0; margin: 0 0 2pt; border: 0; font-size: 9pt;
+  }
+  .review-chapter[data-review-layout] h2 .review-folio {
+    color: inherit; font-size: 1em; background: none; padding: 0; clip-path: none;
+  }
+  .review-chapter[data-review-layout] h3 { margin-block: 9pt 5pt; font-size: 12pt; }
+  .review-chapter[data-review-layout] .review-route { margin-bottom: 6pt; }
+  .review-chapter[data-review-layout] .review-route > li { padding-block: 0; margin: 0; }
+  .review-chapter[data-review-layout] :is(.review-exam,.review-exercise) { padding-top: 4pt; margin-block: 6pt; }
+  .review-chapter :is(.review-aside,.review-parallel,.review-columns) {
+    display: block; margin-block: 7pt;
+  }
+  .review-chapter .review-parallel + .review-parallel { margin-top: -7pt; }
+  .review-chapter[data-review-layout] .review-exam > :where(p,div):not(.review-columns),
+  .review-chapter[data-review-layout] h3 + p:has(+ form[data-review-question]) { break-after: avoid; }
+  .review-reader .review-columns > [data-review-self] + [data-review-self] { padding-block-start: 0; }
+  .review-chapter .review-framework { display: block; }
+  @media (min-width: 160mm) {
+    .review-chapter .review-pair.is-print-pair {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5mm; margin-block: 3mm;
+    }
+    .review-chapter .review-pair.is-print-pair > figure { margin: 0; }
+    .review-chapter :is(.review-aside,.review-parallel,.review-columns) {
+      display: grid; grid-template-columns: var(--split); column-gap: 4mm;
+    }
+    :is(.review-columns,.review-aside,.review-parallel) > :last-child {
+      border-top: none; padding-block-start: 0; border-inline-start: 1px var(--divide) var(--press);
+      padding-inline-start: 4mm;
+    }
+    .review-reader .review-columns > form[data-review-question] {
+      padding: .6em .45em .6em 3em; border: 1px solid var(--rule-strong);
+    }
+    .review-reader .review-columns > form[data-review-question]::before { left: .5em; }
+  }
+}
+</style>
+</head>
+<body class="review-reader" data-review-layout-demo data-review-sheets data-review-id="seven-lessons-v30-a" data-review-count="7">
+<div class="review-shell">
+<aside class="review-toc" id="book-nav">
+<div class="toc-brand"><svg width="33" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4"><path d="M3 7q8-4 15 1 7-5 15-1v22q-8-4-15 1-7-5-15-1ZM18 8v22M7 13l7 1m-7 5 7 1m8 1 7-8"/></svg>大学复习手册</div>
+<input type="search" data-review-search aria-label="搜索章节" placeholder="搜索概念或学科">
+<p data-review-status role="status"></p>
+<nav class="toc-nav" aria-label="章节目录">
+<a href="#econ">01　经济学<span>算弹性</span></a>
+<a href="#math">02　线性代数<span>证可逆</span></a>
+<a href="#cs">03　数据结构<span>追踪下标</span></a>
+<a href="#bone">04　解剖学<span>认剖面</span></a>
+<a href="#draft">05　工程制图<span>补尺寸</span></a>
+<a href="#chem">06　有机化学<span>读键向</span></a>
+<a href="#hist">07　历史<span>辨史料</span></a>
+<a href="#test">综合再测<span>3 分钟</span></a>
+</nav>
+<details class="toc-panel">
+<summary>学习面板</summary>
+<p data-review-progress></p><p data-review-self-progress></p>
+<div class="review-backup"><button type="button" data-review-export>导出进度</button><label>导入进度<input type="file" accept=".json,application/json" data-review-import></label></div>
+<h4>错题本</h4><ul data-review-mistakes></ul>
+<h4>待复习与收藏</h4><ul data-review-saved></ul>
+<h4>知识点诊断</h4><ul data-review-topics></ul>
+</details>
+<details data-review-help><summary>操作与保存</summary><p>按 / 搜索，N 和 P 切题，Esc 关闭大图。客观题输入、评分点勾选和自评保存在本机，可导出。长答草稿只在本页使用，刷新前请自行留存。限时测验按原截止时间恢复。</p></details>
+</aside>
+<main class="review-reading">
+<header class="review-opening">
+<p class="review-edition">全学科自适应版　/　3.0</p>
+<h1>七门课，七种解法</h1>
+<p>选一节独立练习，试着说清每一步。学完经济学和数据结构可做<a href="#test">三分钟再测</a>。</p>
+<p class="review-cite">7 道客观题（含再测 2 道） · 2 道分项自评 · 图与习题均为自编。可离线练习，章节末的原文链接需联网。</p>
+</header>
+<noscript><p>浏览器已关闭脚本，可阅读讲解和展开自评。判题、保存与计时需要脚本。</p><details><summary>自查客观题答案</summary>弹性 0.55，队列 FIFO，骨干选 B，高差 15 mm，键向选 A 和 C。再测为 1、0。</details></noscript>
+<section class="review-chapter" id="econ" data-review-section data-review-count="1" data-review-mode="calculate" data-review-layout="map">
+<h2><span class="subject"><span class="review-folio">01</span>　微观经济学　/　读数与计算</span>涨价和降价，弹性一样吗？</h2>
+<ol class="review-route"><li>读两组坐标</li><li>取各自的平均数</li><li>交换起点检验</li></ol>
+<div class="review-pair">
+<figure class="review-figure is-numbered" id="price-plate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 272" role="img" aria-label="横轴为每周需求量，纵轴为单价。A 为 120 件、8 元，B 为 80 件、12 元，中点为 100 件、10 元。">
+<title>同一需求线段上的两点</title>
+<rect width="430" height="272" fill="white"/>
+<g stroke="#c9dce9" stroke-width="1.4" stroke-dasharray="4 4" fill="none"><path d="M60 56H125V222M60 122H229V222M60 188H333V222"/></g>
+<g fill="none" stroke="#23405a" stroke-width="2"><path d="M60 38V222H401M54 46l6-9 6 9M393 216l9 6-9 6"/><path d="M125 56L333 188" stroke="#175c9f" stroke-width="4"/></g>
+<g fill="#175c9f"><circle cx="125" cy="56" r="7"/><circle cx="333" cy="188" r="7"/></g>
+<path fill="#b44f20" stroke="#fff" stroke-width="2" d="M229 111l11 11-11 11-11-11Z"/>
+<g fill="#1f405e" font-family="system-ui,sans-serif" font-size="16"><text x="14" y="21">单价（元/件）</text>
+<g text-anchor="end"><text x="46" y="62">12</text><text x="46" y="128">10</text><text x="46" y="194">8</text></g>
+<g text-anchor="middle"><text x="125" y="243">80</text><text x="229" y="243">100</text><text x="333" y="243">120</text><text x="230" y="266">每周需求量（件）</text></g>
+<g font-weight="700"><text x="140" y="49">B</text><text x="346" y="181">A</text><text x="247" y="119" fill="#98481c">中点</text></g></g>
+<path d="M81 228l7-12m0 12 7-12M54 212l12-6m-12-1 12-6" fill="none" stroke="#23405a" stroke-width="2.6"/>
+</svg>
+<figcaption>自编数据。两轴仅显示局部区间，按刻度读数，不能把图上的线段角度当成弹性。</figcaption></figure>
+<div id="midpoint">
+<p>从 A 到 B，单价从 8 元涨到 12 元，每周需求量从 120 件降到 80 件。若用起点作分母，涨价幅度为 50%，反过来降价却只有约 33.3%。</p>
+<p>用<button type="button" data-review-term aria-controls="term-mid" aria-expanded="false">中点法</button>，往返就能共享一组分母。<span class="review-definition" id="term-mid" hidden>把两端数量的平均数用作数量变化的基数，价格也用两端价格的平均数。</span>本节按教材约定报告需求价格弹性的<strong>绝对值</strong>。</p>
+<div class="review-math"><div class="review-math-body"><math display="block" aria-label="弹性绝对值等于负四十除以一百，再除以四除以十，取绝对值得一"><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mrow><mo>−</mo><mn>40</mn><mo>/</mo><mn>100</mn></mrow><mrow><mn>4</mn><mo>/</mo><mn>10</mn></mrow></mfrac><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></math></div></div>
+<p>交换 A、B 后，两个变化量一起反号，比值不变。若价格没有变化，此式的分母为零，不能这样算。</p>
+</div></div>
+<form id="q-price" data-review-question data-topic="中点法" data-review-label="需求价格弹性" data-review-target="midpoint" data-kind="number" data-answer='["0.55"]' data-tolerance="0.005">
+<fieldset><legend>自编变式 · 价格从 10 元涨到 12 元，需求量从 105 件降到 95 件。按中点法填写弹性绝对值。</legend>
+<label class="review-entry">结果<input name="response" type="text" inputmode="decimal" autocomplete="off" maxlength="120"><span data-review-unit>无量纲 · 允许绝对误差 0.005</span></label></fieldset>
+<details data-review-hint><summary>先想分母</summary>数量取 105 和 95 的平均数，价格取 10 和 12 的平均数。</details>
+<button type="submit">提交答案</button> <button type="button" data-review-retry>重做</button> <button type="button" data-review-star aria-pressed="false">收藏</button>
+<p data-review-feedback role="status"></p>
+<details class="review-answer" hidden><summary>展开推导与下一步</summary><div data-review-explanation hidden><p>数量变动率为 −10/100，价格变动率为 2/11。两者相除得 −0.55，取绝对值为 0.55。若算成 0.5，检查是否误把起点当成平均价格。</p>
+<a hidden data-review-when="wrong" href="#midpoint">回看两组分母的取法</a><a hidden data-review-when="correct" href="#test">换成降价情境，进入综合再测</a></div></details>
+</form>
+<p class="review-cite">依据 <a href="https://pressbooks.bccampus.ca/uvicecon103/chapter/4-2-elasticity/">University of Victoria · Principles of Microeconomics §4.1</a> 中点法段（CC BY 4.0）。数据与图为本节另设。</p>
+</section>
+<section class="review-chapter" id="math" data-review-mode="calculate" data-review-section data-review-count="0" data-review-layout="map">
+<h2><span class="subject"><span class="review-folio">02</span>　线性代数　/　证明</span>逆矩阵的分母从哪里来？</h2>
+<ol class="review-route"><li>写出候选矩阵</li><li>双向相乘</li><li>检查除法条件</li></ol>
+<p>设 A 是二阶实矩阵。把主对角线上的元素互换，另两个元素变号，得到 B。先不做除法，查看乘积。</p>
+<div class="review-math" id="inverse-plate"><div class="review-math-body">
+<math display="block" aria-label="A 的两行为 a b、c d，B 的两行为 d 负 b、负 c a">
+<mi>A</mi><mo>=</mo><mo>[</mo><mtable data-review-matrix=""><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>]</mo>
+<mo>,</mo><mspace width=".5em"/><mi>B</mi><mo>=</mo><mo>[</mo><mtable data-review-matrix=""><mtr><mtd><mi>d</mi></mtd><mtd><mo>−</mo><mi>b</mi></mtd></mtr><mtr><mtd><mo>−</mo><mi>c</mi></mtd><mtd><mi>a</mi></mtd></mtr></mtable><mo>]</mo>
+</math></div></div>
+<p class="review-aside"><span>AB 的第一行由 A 第一行分别乘 B 两列得到，即 (ad − bc, −ab + ba)。第二个数恰为零。</span><span role="note">令 <span class="review-pen">Δ = ad − bc</span>，这就是 A 的行列式。</span></p>
+<div data-review-self id="q-proof" data-topic="二阶逆矩阵" data-review-label="构造证明">
+<h3>自编证明 · 当 Δ ≠ 0 时，证明 B / Δ 是 A 的逆</h3>
+<label>先写下另一行和反向乘积（草稿不保存）<textarea rows="3" data-review-work autocomplete="off" placeholder="再说明为什么可以除以 Δ"></textarea></label>
+<details class="review-answer"><summary>对照完整证明</summary><div class="review-answer-body">
+<p>AB 的第二行是 (cd − dc, −cb + da)，故 AB = ΔI。另一边，BA 的两行是 (da − bc, db − bd) 和 (−ca + ac, −cb + ad)，同样得到 ΔI。这里 I 是二阶单位矩阵。因为 Δ 非零，A(B/Δ) = (B/Δ)A = I，结论成立。</p>
+<p>边界检查取 a = b = c = d = 1，此时 Δ = 0，不能把零矩阵除以零。不能仅凭某个构造失效就断定所有构造都无效。</p>
+<fieldset class="review-rubric"><legend>逐项核对自己的证明</legend>
+<label><input id="proof-1" type="checkbox" data-review-step>两次乘法都核对了非对角项。</label>
+<label><input id="proof-2" type="checkbox" data-review-step>明确写出 AB 和 BA 都等于 ΔI。</label>
+<label><input id="proof-3" type="checkbox" data-review-step>用 Δ ≠ 0 说明除法成立，并回到逆矩阵定义。</label>
+<output data-review-rubric-progress></output></fieldset>
+<div class="review-rating" role="group" aria-label="证明题自评"><button type="button" data-review-rate="again" aria-pressed="false">还要练</button><button type="button" data-review-rate="known" aria-pressed="false">掌握了</button></div>
+</div></details></div>
+<p class="review-cite">公式依据 <a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Fundamentals_of_Matrix_Algebra_%28Hartman%29/03%3A_Operations_on_Matrices/3.03%3A_The_Determinant">G. Hartman · Fundamentals of Matrix Algebra §3.3</a> 二阶行列式与逆矩阵段。证明步骤为本节展开。</p>
+</section>
+<section class="review-chapter" id="cs" data-review-mode="trace" data-review-section data-review-count="1" data-review-layout="map">
+<h2><span class="subject"><span class="review-folio">03</span>　数据结构　/　手推状态</span>队尾越过数组末端，下一格在哪？</h2>
+<ol class="review-route"><li>确定队首</li><li>沿逻辑顺序读</li><li>对容量取余</li></ol>
+<p id="queue-rule">用下标从 0 开始的数组存队列。记队首下标为 j，已有元素数为 n，容量为 m。若还有空位且本次无需扩容，新元素的写入下标为 <code>(j + n) % m</code>，写完才把 n 加一。</p>
+<figure class="review-figure is-numbered" id="queue-plate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 202" role="img" aria-label="容量六，队首在下标四。依次从四、五、零读出 A、B、C。下一次写入一。">
+<title>跨越末端的队列</title><rect width="540" height="202" fill="#fff"/>
+<g fill="#efedff" stroke="#6556aa" stroke-width="2"><rect x="28" y="75" width="74" height="54" rx="5"/><rect x="356" y="75" width="74" height="54" rx="5"/><rect x="438" y="75" width="74" height="54" rx="5"/>
+<rect x="110" y="75" width="74" height="54" fill="#fff5d6" stroke="#ac5c24" stroke-dasharray="6 3" rx="5"/>
+<g fill="#f7f9fc" stroke="#b7c7d5"><rect x="192" y="75" width="74" height="54" rx="5"/><rect x="274" y="75" width="74" height="54" rx="5"/></g></g>
+<path d="M475 65V44Q475 24 455 24H85Q65 24 65 44V62M58 53l7 10 7-10" fill="none" stroke="#5349a0" stroke-width="2.8"/>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#352e71">
+<g font-size="24" font-weight="700"><text x="65" y="111">C</text><text x="393" y="111">A</text><text x="475" y="111">B</text></g>
+<g font-size="18"><text x="270" y="52">从末端回到 0</text>
+<text x="65" y="155">0</text><text x="147" y="155">1</text><text x="229" y="155">2</text><text x="311" y="155">3</text><text x="393" y="155">4</text><text x="475" y="155">5</text>
+<text x="147" y="186" fill="#92451a" font-weight="700">下一写入位</text><text x="393" y="186" font-weight="700">队首</text></g></g></svg>
+<figcaption>自编状态。j = 4、n = 3、m = 6。A、B、C 依次入队，下一次写入 (4 + 3) % 6 = 1。下标 0 存的是 C。</figcaption></figure>
+<form id="q-fifo" data-review-question data-topic="队列顺序" data-review-label="缩写填空" data-review-target="queue-rule" data-kind="blank" data-answer='["FIFO"]'>
+<fieldset><legend>自编填空 · 若先取出 A，再取出 B，最后取出 C，这种先进入的元素先移出的规则用哪四个大写英文字母表示？</legend>
+<label class="review-entry">英文缩写<input name="response" type="text" maxlength="120" autocapitalize="characters" spellcheck="false" autocomplete="off"></label></fieldset>
+<button type="submit">核对答案</button> <button type="button" data-review-retry>重做</button><p data-review-feedback role="status"></p>
+<details class="review-answer" hidden><summary>展开答案与下一步</summary><div data-review-explanation hidden><p>FIFO，即 first in, first out。先入队的元素先出队，题目要求大写。按物理地址从小到大读会错把 C 放在第一位。</p>
+<a hidden data-review-when="wrong" href="#queue-plate">从队首 A 再走一遍</a><a hidden data-review-when="correct" href="#test">综合再测里换一组下标</a></div></details></form>
+<p class="review-cite">依据 <a href="https://opendatastructures.org/ods-python/2_3_ArrayQueue_Array_Based_.html">Pat Morin · Open Data Structures（Python）§2.3 ArrayQueue</a> 开头及 add 操作。用 m 简写数组长度。</p>
+</section>
+<section class="review-chapter" id="bone" data-review-section data-review-count="1" data-review-mode="observe" data-review-layout="gloss">
+<h2><span class="subject"><span class="review-folio">04</span>　解剖学　/　结构定位</span>长骨骨干的管壁和腔在哪里？</h2>
+<ol class="review-route"><li>确定截面</li><li>从外向内读</li><li>区分组织与空间</li></ol>
+<div class="review-pair">
+<figure class="review-figure is-numbered" id="bone-plate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 292" role="img" aria-label="成人典型长骨的骨干中段横切示意，甲指向周围的厚环形骨壁，乙指向被环包围的中央腔。">
+<title>典型成人长骨的骨干中段横切</title>
+<rect width="420" height="292" fill="white"/>
+<path fill="#f1d3a9" stroke="#986735" stroke-width="2.4" d="M131 36C201 31 251 67 249 132S210 246 131 242 22 197 27 131 78 41 131 36Z"/>
+<path d="M130 47C200 43 240 78 238 132S205 236 132 231 34 188 38 132 79 51 130 47Z" stroke="#c28b50" fill="none" stroke-width="2"/>
+<path fill="#fff4ca" stroke="#87552b" stroke-width="2.8" d="M133 85C169 79 201 98 201 133S183 196 140 194 73 174 77 134 103 90 133 85Z"/>
+<g fill="none" stroke="#ac7640" stroke-width="1.5"><circle cx="155" cy="63" r="9"/><circle cx="155" cy="63" r="4"/><circle cx="63" cy="95" r="8"/><circle cx="63" cy="95" r="3"/><circle cx="107" cy="208" r="9"/><circle cx="107" cy="208" r="4"/><circle cx="212" cy="179" r="8"/><circle cx="212" cy="179" r="3"/></g>
+<g stroke="#12635c" fill="none" stroke-width="2.4"><path d="M203 81L265 57H319M137 144L268 186H319"/></g>
+<g fill="#12635c"><circle cx="203" cy="81" r="5"/><circle cx="137" cy="144" r="5"/></g>
+<g fill="#124d46" font-family="system-ui,sans-serif" font-size="20" font-weight="700"><text x="332" y="64">甲</text><text x="332" y="193">乙</text></g>
+<text x="210" y="278" fill="#51636f" font-size="16" text-anchor="middle" font-family="system-ui,sans-serif">骨干中段 · 横切面 · 非等比例</text></svg>
+<figcaption>自绘定位图。只画管壁与中央腔的关系，省略骨膜、骨内膜和腔内细节。不能据此测量厚度。</figcaption></figure>
+<div id="bone-guide"><p>先确认观察的是长骨两端之间的<strong>骨干</strong>。将骨干想成一段管，横向切开就能同时看到环形管壁和中央的空腔轮廓。</p><p>管壁由致密的骨组织构成，中央的空间叫<strong>髓腔</strong>。典型成人长骨的这一腔内有黄骨髓。图中浅色只表示腔的范围，不能凭色块判断真实组织。</p><p>读图时用手指沿引线找到圆点，先说出落点是壁还是腔，再给名称。</p></div></div>
+<form id="q-bone" data-review-question data-topic="骨干横切" data-review-label="定位乙" data-review-target="bone-guide" data-kind="single" data-answer='["B"]'>
+<fieldset><legend>自编读图 · 图中乙的引线落在什么位置？</legend>
+<label><input type="radio" name="choice" value="A">构成骨干管壁的骨组织</label>
+<label><input type="radio" name="choice" value="B">由骨干管壁围成的髓腔</label>
+<label><input type="radio" name="choice" value="C">长骨的末端</label></fieldset>
+<button type="submit">提交答案</button> <button type="button" data-review-retry>重做</button><p data-review-feedback role="status"></p>
+<div data-review-explanation hidden><details class="review-answer"><summary>展开定位依据</summary><p>选 B。乙在中央腔内，甲在环形壁上。题图截取的是骨干中段，未显示长骨末端。</p></details></div></form>
+<p class="review-cite">依据 <a href="https://open.oregonstate.education/anatomy2e/chapter/bone-structure/">Anatomy &amp; Physiology 2e §6.3 · Bone Structure</a> 图 6.3.1 前的骨干描述。示意仅供结构学习。</p>
+</section>
+<section class="review-chapter" id="draft" data-review-section data-review-count="1" data-review-mode="design" data-review-layout="map">
+<h2><span class="subject"><span class="review-folio">05</span>　工程制图　/　三视图</span>从正面看出高差，俯视图还能告诉你什么？</h2>
+<ol class="review-route"><li>定方向</li><li>对齐轮廓</li><li>核尺寸</li></ol>
+<p id="view-rule">本例把俯视图放在主视图上方，右视图放在右侧。俯、主视图左右对齐，主、右视图上下对齐。零件左高右低，台阶贯穿整个深度。俯视的内部分界线标出台阶位置，单看俯视不能读出两侧的高度差。</p>
+<figure class="review-figure is-numbered" id="step-plate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 578 388" role="img" aria-label="台阶块三视图。总宽六十、深三十，左面宽二十五，左高三十五，右高二十，单位毫米。">
+<title>通深台阶块的三个视图</title>
+<rect width="578" height="388" fill="#fff"/>
+<defs><marker id="step-arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path fill="#744078" d="M0 0L10 4L0 8Z"/></marker></defs>
+<g fill="none" stroke="#b5a0bb" stroke-dasharray="5 5"><path d="M98 145V226M198 145V286M338 145V286M198 226H518M338 286H518M338 366H518"/></g>
+<g fill="#f4ecf6" stroke="#253952" stroke-width="2.8" stroke-linejoin="round"><path d="M98 25H338V145H98ZM198 25V145"/><path d="M98 366V226H198V286H338V366Z"/><path d="M398 226H518V366H398ZM398 286H518"/></g>
+<g stroke="#744078" stroke-width="1.3" fill="none">
+<path d="M93 25H54M93 145H54M94 226H52M94 366H52M98 20V5M338 20V5M98 150V201M198 150V201M523 286H563M523 366H563"/>
+<g marker-start="url(#step-arrow)" marker-end="url(#step-arrow)"><path d="M60 25V145"/><path d="M60 226V366"/><path d="M98 185H198"/><path d="M554 286V366"/><path d="M98 12H338"/></g></g>
+<g font-family="system-ui,sans-serif" font-size="17" font-weight="650" text-anchor="middle" fill="#65366c">
+<rect x="202" y="0" width="32" height="23" fill="#fff"/><text x="218" y="18">60</text>
+<text x="35" y="92">30</text><text x="35" y="303">35</text><text x="148" y="178">25</text><text x="536" y="332">20</text></g>
+<g fill="#293b54" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle"><text x="267" y="91">俯视</text><text x="218" y="339">主视</text><text x="458" y="339">右视</text><text x="456" y="72">单位 mm</text></g></svg>
+<figcaption>自绘三视图。宽 60 mm、深 30 mm，左部宽 25 mm。虚线仅用于对齐，尺寸以标注为准。本图省略生产图框及公差。</figcaption></figure>
+<form id="q-step" data-review-question data-topic="台阶尺寸" data-review-target="view-rule" data-review-label="求高差" data-kind="number" data-answer='["15"]' data-tolerance="0">
+<fieldset><legend>自编读图计算 · 从右侧能看到的台阶上、下两平台相差多少毫米？</legend><label class="review-entry">高差<input type="text" name="response" maxlength="120" autocomplete="off" inputmode="decimal"><span data-review-unit>mm · 精确值</span></label></fieldset>
+<button type="submit">提交答案</button> <button type="button" data-review-retry>重做</button><p data-review-feedback role="status"></p>
+<details class="review-answer" hidden><summary>展开尺寸核对</summary><div data-review-explanation hidden><p>两处高度以同一底面为基准，35 − 20 = 15 mm。俯视中标的 25 mm 是左部宽度，不能代入高度计算。</p></div></details>
+</form>
+<p class="review-cite">对齐原则见 <a href="https://pressbooks.bccampus.ca/autocad/chapter/multiview-drawings/">Wally Baumback · Introduction to Drafting and AutoCAD 2D · Module 27</a> 三视图段（CC BY 4.0）。零件形状和尺寸为本节另设。</p>
+</section>
+<section class="review-chapter" id="chem" data-review-section data-review-count="1" data-review-mode="observe" data-review-layout="map">
+<h2><span class="subject"><span class="review-folio">06</span>　有机化学　/　空间关系</span>镜像里，哪个键朝着你？</h2>
+<ol class="review-route"><li>读线型</li><li>核对四个基团</li><li>比较镜像</li></ol>
+<p id="wedge-rule">在纸面上画四面体碳时，普通实线表示位于纸面内的键，实楔向观察者伸出，虚楔伸向纸面后方。对这个只含一个四面体碳的通式，假定 H、X、Y、Z 互不相同，X、Y、Z 为简单取代基。</p>
+<figure class="review-figure is-numbered" id="wedge-plate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 243" role="img" aria-label="左右两个四面体碳互为镜像。各自的氢和 X 在纸面内，Y 以实楔相连，Z 以虚楔相连。">
+<title>一个四面体碳的左右镜像</title><rect width="540" height="243" fill="white"/>
+<path d="M270 14V210" stroke="#91a4af" stroke-width="2" stroke-dasharray="7 6"/>
+<g stroke="#1c3c52" stroke-width="3.5" fill="none"><path d="M134 87V40M117 98L64 83M406 87V40M423 98L476 83"/></g>
+<g fill="#086958"><path d="M121 116L72 164L92 179Z"/><path d="M419 116L468 164L448 179Z"/></g>
+<g stroke="#8a4524" stroke-width="4"><path d="M147 111l-3 4M158 117l-5 7M169 123l-7 10M180 129l-9 13M191 135l-11 16M202 141l-13 19"/>
+<path d="M393 111l3 4M382 117l5 7M371 123l7 10M360 129l9 13M349 135l11 16M338 141l13 19"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="24" font-weight="650" fill="#18324a">
+<text x="134" y="111">C</text><text x="134" y="32">H</text><text x="46" y="88">X</text>
+<text x="406" y="111">C</text><text x="406" y="32">H</text><text x="494" y="88">X</text>
+<g fill="#086958"><text x="68" y="201">Y</text><text x="472" y="201">Y</text></g>
+<g fill="#8a4524"><text x="216" y="175">Z</text><text x="324" y="175">Z</text></g>
+<g font-size="16" font-weight="500"><text x="134" y="232">甲</text><text x="270" y="232">镜面</text><text x="406" y="232">乙</text></g></g></svg>
+<figcaption>自绘模型。左右位置反转，前后方向保持。四个取代基各不相同的这一对镜像不能通过整体旋转完全重合。</figcaption></figure>
+<form id="q-chem" data-review-question data-kind="multiple" data-answer='["A","C"]' data-topic="立体表示" data-review-target="wedge-rule" data-review-label="镜像读图">
+<fieldset><legend>自编多选 · 对照甲乙，哪些说法成立？全选对才记为正确。</legend>
+<label><input type="checkbox" name="choice" value="A">甲中连接 Y 的键伸向观察者。</label>
+<label><input type="checkbox" name="choice" value="B">乙中连接 Z 的键改为伸向观察者。</label>
+<label><input type="checkbox" name="choice" value="C">两图中连接 H 的键都在纸面内。</label></fieldset>
+<button type="submit">提交答案</button> <button type="button" data-review-retry>重做</button><p data-review-feedback role="status"></p>
+<div data-review-explanation hidden><p data-review-choice-feedback="B" hidden>把镜面左右翻转误当成了前后互换。重读 Z 对应的线型。</p><details class="review-answer"><summary>展开线型依据</summary><p>选 A、C。两侧的 Y 都连实楔，Z 都连虚楔，H 都连普通实线。</p></details></div></form>
+<p class="review-cite">依据 John McMurry · OpenStax Organic Chemistry <a href="https://openstax.org/books/organic-chemistry/pages/1-4-development-of-chemical-bonding-theory">§1.4 图 1.7 线型说明</a> 和 <a href="https://openstax.org/books/organic-chemistry/pages/5-1-enantiomers-and-the-tetrahedral-carbon">§5.1 图 5.2 镜像关系</a>。</p>
+</section>
+<section class="review-chapter" id="hist" data-review-section data-review-count="0" data-review-mode="argue" data-review-layout="gloss">
+<h2><span class="subject"><span class="review-folio">07</span>　历史　/　史料案例</span>一次纪念演说，<span class="review-phrase">能证明听众的态度吗？</span></h2>
+<ol class="review-route"><li>核对文本版本</li><li>找说话对象</li><li>限制结论</li></ol>
+<p>林肯于 1863 年 11 月 19 日在葛底斯堡发表演说。这里读的是后来誊写的 Bliss 本。该本第二段写到将一部分战场作为安葬地，第三段转向在世者要承担的任务。注意同一个动词指向的变化。</p>
+<div class="review-parallel"><div>
+<blockquote lang="en">“We have come to dedicate a portion of that field”</blockquote>
+<blockquote lang="en">“It is for us the living, rather, to be dedicated here”</blockquote>
+</div><div>
+<p>两处均为原文节选。第一处说到人们此行要做的事，第二处要求在世者投身尚未完成的工作。这是对演讲者意图的解释。要了解听众是否接受，还得另找听众一侧的证据。</p>
+</div></div>
+<div id="q-hist" data-review-self data-topic="史料边界" data-review-label="评价展签">
+<h3>自编案例 · 为展览修改一句解说词</h3>
+<p>原稿写道「演说一结束，所有听众便一致接受了这项主张」。只依据上面的文字，改成有证据支持的表述，并说明还需要寻找什么史料。</p>
+<label>写下你的展签和选材理由（草稿不保存）<textarea data-review-work autocomplete="off" rows="3" placeholder="先写能证明的内容，再指出缺少的证据"></textarea></label>
+<details class="review-answer"><summary>展开参考表述与自评</summary><div class="review-answer-body">
+<p>一种改法是「在 Bliss 本中，林肯从纪念死者转向呼吁在世者继续未竟的事业」。这两处节选都没有记录听众反应。可找不同立场的现场报道或与会者日记互证，仍要说明这些材料代表哪些人。论证充分的其他表述也可以成立。</p>
+<fieldset class="review-rubric"><legend>逐项核对证据</legend>
+<label><input type="checkbox" data-review-step id="hist-1">写明文本版本，没有把誊本当作现场逐字记录。</label>
+<label><input type="checkbox" data-review-step id="hist-2">用两处措辞说明从纪念场所到在世者责任的转换。</label>
+<label><input type="checkbox" data-review-step id="hist-3">删掉全体听众一致同意的断言，提出可用的补充材料及其局限。</label>
+<output data-review-rubric-progress></output></fieldset>
+<div class="review-rating" role="group" aria-label="史料题自评"><button type="button" data-review-rate="again" aria-pressed="false">还要练</button><button type="button" data-review-rate="known" aria-pressed="false">掌握了</button></div>
+</div></details></div>
+<p class="review-cite">原文见 <a href="https://abrahamlincolnonline.org/lincoln/speeches/gettysburg.htm">Abraham Lincoln · The Gettysburg Address，Bliss Copy</a> 版本说明和正文第 2、3 段。中文分析与示例展签为本节解读。</p>
+</section>
+<section class="review-chapter" id="test" data-review-section data-review-count="2" data-review-mode="trace" data-review-layout="practice">
+<h2><span class="subject">综合再测　/　经济学与数据结构</span>把同一方法用到新条件里</h2>
+<p>3 分钟，2 道自编题，每题 5 分。答案自动记录，交卷或到时统一判分。打开解析后可回到相应讲解。</p>
+<section class="review-exam" id="mixed" data-review-exam data-review-seconds="180" data-review-count="2" data-review-total="10">
+<div class="review-exam-tools"><strong class="review-clock" data-review-clock>03:00</strong>
+<button type="button" data-review-start>开始计时</button> <button type="button" data-review-finish disabled>交卷</button> <button type="button" data-review-reset disabled>重置试卷</button></div>
+<p data-review-exam-status role="status"></p>
+<div class="review-columns">
+<form id="exam-num" data-review-question data-review-label="降价" data-review-points="5" data-review-target="midpoint" data-topic="中点法" data-kind="number" data-answer='["1"]' data-tolerance="0.001">
+<fieldset><legend>价格从 15 元降至 9 元，需求量从 60 件升至 100 件。按中点法求需求价格弹性的绝对值。</legend>
+<label class="review-entry">结果<input type="text" name="response" maxlength="120" inputmode="decimal" autocomplete="off" disabled><span data-review-unit>无量纲 · 允许绝对误差 0.001</span></label></fieldset>
+<button type="submit" disabled>确认本题</button><p data-review-feedback role="status"></p>
+<details class="review-answer" hidden><summary>展开解析</summary><div data-review-explanation hidden><p>数量变动率为 40/80，价格变动率为 −6/12。比值为 −1，取绝对值得 1。<a href="#midpoint">回看分母</a></p></div></details></form>
+<form id="exam-blank" data-review-question data-review-label="队尾回绕" data-review-points="5" data-review-target="queue-rule" data-topic="队列顺序" data-kind="blank" data-answer='["0"]'>
+<fieldset><legend>容量为 8 的数组，下标从 0 起。队首在 6，已有两个元素，不扩容。下一次写入下标是什么？只填一位半角数字。</legend>
+<label class="review-entry">下标<input type="text" name="response" maxlength="120" inputmode="numeric" autocomplete="off" disabled></label></fieldset>
+<button type="submit" disabled>确认本题</button><p data-review-feedback role="status"></p>
+<details class="review-answer" hidden><summary>展开解析</summary><div data-review-explanation hidden><p>已有元素占据下标 6、7。下一格是 (6 + 2) % 8 = 0。<a href="#queue-rule">回看队列示意</a></p></div></details></form>
+</div>
+<div role="status" data-review-result hidden></div></section>
+<h3>考前回看</h3>
+<p>计算先核<a href="#midpoint">分母</a>，证明先查<a href="#math">非零条件</a>。数组从<a href="#queue-plate">队首</a>开始读，看图先找<a href="#bone-plate">引线落点</a>、<a href="#step-plate">共同基准</a>或<a href="#wedge-plate">键向</a>。读史料时问一句，<a href="#hist">谁在说，能代表谁</a>？</p>
+</section>
+<section class="review-print-key">
+<h2>作答后再翻开　/　答案与核对要点</h2>
+<p>题目均为自编。证明和案例题请按要点自评，合理的其他方法也可成立。</p>
+<dl>
+<dt>01　经济学 · 0.55</dt>
+<dd>数量的平均值是 100，价格的平均值是 11。两种变动率相除为 (−10/100) ÷ (2/11) = −0.55。题目要求绝对值。</dd>
+<dt>02　线性代数 · 双向验证</dt>
+<dd>AB 第一行为 (ad − bc, −ab + ba)，第二行为 (cd − dc, −cb + da)。BA 的两行为 (da − bc, db − bd) 和 (−ca + ac, −cb + ad)。二者都是 ΔI。只有在 Δ 非零时才能除以它，从而得到 A(B/Δ) = (B/Δ)A = I。</dd>
+<dt>03　数据结构 · FIFO</dt>
+<dd>按队首开始读，位置依次为 4、5、0，依次移出 A、B、C。物理下标最小的元素并不一定最早入队。</dd>
+<dt>04　解剖学 · B</dt>
+<dd>甲在环形管壁上，乙在骨干中央的髓腔内。此切面没有显示长骨末端。</dd>
+<dt>05　工程制图 · 15 mm</dt>
+<dd>两处都从同一底面量起，35 − 20 = 15。左部宽度 25 mm 与高度差无关。</dd>
+<dt>06　有机化学 · A 和 C</dt>
+<dd>实楔朝向观察者，虚楔远离观察者。左右镜像使 Y、Z 的左右位置互换，各自前后方向保持，H 仍在纸面内。</dd>
+<dt>07　历史 · 区分意图与反应</dt>
+<dd>一种表述是「Bliss 本从安葬地的纪念意义转向呼吁在世者继续未竟的事业」。需交代文本版本，结合两处动词解释对象变化。考察听众反应还需比较现场报道、日记等材料，并说明它们的代表性。</dd>
+<dt>综合再测 · 每题 5 分</dt>
+<dd>第一题为 1。数量变动率 40/80，价格变动率 −6/12，比值取绝对值。第二题为 0。下标 6、7 已用，(6 + 2) % 8 = 0。</dd>
+</dl>
+</section>
+</main></div>
+<script>(() => {
+  'use strict';
+
+  const reviewId = document.body.dataset.reviewId;
+  if (!reviewId) {
+    console.warn('缺少 body[data-review-id]：答题评分、进度保存、搜索和阅读位置均未启用。');
+    return;
+  }
+
+  const key = 'college-review:v1:' + reviewId;
+  const status = document.querySelector('[data-review-status]');
+  const progress = document.querySelector('[data-review-progress]');
+  const selfProgress = document.querySelector('[data-review-self-progress]');
+  const selfItems = new Map();
+  let ratings = new Map();
+  const rubrics = new Map();
+  let checkedSteps = new Map();
+  const mistakes = document.querySelector('[data-review-mistakes]');
+  const topicsBox = document.querySelector('[data-review-topics]');
+  const savedBox = document.querySelector('[data-review-saved]');
+  const search = document.querySelector('[data-review-search]');
+  const sections = [...document.querySelectorAll('[data-review-section]')];
+  const questions = new Map();
+  const exams = new Map([...document.querySelectorAll('[data-review-exam][id]')].map(exam => [exam, []]));
+  const invalid = new Set();
+  let records = new Map();
+  let lastSection = null;
+  let lastSaved = null;
+
+  function announce(message) {
+    if (status) status.textContent = message;
+  }
+
+  function blank() {
+    return { s: null, n: 0, f: null, h: false, star: false, later: false };
+  }
+
+  // 用十进制整数对齐小数位，避免浮点舍入改变边界判定。只处理已写明的数值。
+  function decimal(raw) {
+    if (typeof raw !== 'string' || raw.length > 120 || typeof BigInt !== 'function') return null;
+    const match = /^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?\d{1,3}))?$/.exec(
+      raw.trim().replace(/−/g, '-'));
+    if (!match || Math.abs(Number(match[3] || 0)) > 300) return null;
+    const [whole, fraction = ''] = match[2].split('.');
+    return { value: BigInt((match[1] === '-' ? '-' : '') + whole + fraction),
+      power: Number(match[3] || 0) - fraction.length };
+  }
+  function inRange(actual, expected, tolerance) {
+    if (!actual) return false;
+    const power = Math.min(actual.power, expected.power, tolerance.power);
+    const units = n => n.value * BigInt(10) ** BigInt(n.power - power);
+    const delta = units(actual) - units(expected);
+    return (delta < 0 ? -delta : delta) <= units(tolerance);
+  }
+  const shortText = value => typeof value === 'string' && value.length <= 120 &&
+    !!value.trim() && !/[\r\n]/.test(value);
+  const literal = value => value.trim().normalize('NFC');
+  const forms = [...document.querySelectorAll('form[data-review-question]')];
+  const seen = new Set();
+  for (const el of document.querySelectorAll('[id]')) {
+    if (seen.has(el.id)) invalid.add(el.id);
+    seen.add(el.id);
+  }
+  for (const form of forms) {
+    const choices = [...form.querySelectorAll('input[name="choice"]')];
+    const optionIds = new Set(choices.map(choice => choice.value));
+    const kind = form.dataset.kind;
+    const typed = kind === 'number' || kind === 'blank';
+    const fields = [...form.querySelectorAll('input[name="response"]')];
+    const field = fields[0];
+    let answer;
+    try { answer = JSON.parse(form.dataset.answer); } catch { answer = null; }
+    const numeric = kind === 'number' && decimal(answer?.[0]);
+    const tolerance = kind === 'number' && decimal(form.dataset.tolerance);
+    const inputType = kind === 'single' ? 'radio' : 'checkbox';
+    const valid = Array.isArray(answer) && answer.length && (typed ?
+      !choices.length && fields.length === 1 && field.type === 'text' && answer.every(shortText) &&
+      (kind === 'number' ? answer.length === 1 && numeric && tolerance && tolerance.value >= 0 :
+        form.dataset.tolerance === undefined && new Set(answer.map(literal)).size === answer.length) :
+      !fields.length && ['single', 'multiple'].includes(kind) && !(
+        (kind === 'single' && answer.length !== 1) ||
+        choices.length < 2 || choices.some(choice => !choice.getAttribute('value')?.trim()) ||
+        choices.length !== optionIds.size || choices.some(choice => choice.type !== inputType) ||
+        new Set(answer).size !== answer.length || answer.some(id => !optionIds.has(id))));
+    if (!form.id.trim() || invalid.has(form.id) || !valid) {
+      console.error('请核对题目配置', form.id);
+      form.setAttribute('data-review-invalid', '');
+      form.addEventListener('submit', event => event.preventDefault());
+      for (const control of form.querySelectorAll('input, button')) control.disabled = true;
+      const warning = form.querySelector('[data-review-feedback]') || form.appendChild(document.createElement('p'));
+      warning.textContent = '本题配置有误，已暂停计分。';
+      continue;
+    }
+    const flags = [];
+    for (const flag of ['star', 'later']) {
+      const button = form.querySelector('[data-review-' + flag + ']');
+      if (button) flags.push([button, flag]);
+    }
+    const exam = form.closest('[data-review-exam]');
+    const plates = form.hasAttribute('data-review-requires') ?
+      form.dataset.reviewRequires.trim().split(/\s+/).map(id => {
+        const fig = document.getElementById(id);
+        if (invalid.has(id) || !fig?.matches('figure.review-figure')) return null;
+        // 保存节点引用。打开大图时媒体会暂时移入查看器。
+        return fig.querySelector('img, canvas, svg:not([aria-hidden="true"])');
+      }) : [];
+    const question = {
+      plates,
+      form, choices, optionIds, kind, field, numeric, tolerance,
+      answer: new Set(kind === 'blank' ? answer.map(literal) : answer), flags, exam,
+      notes: [...form.querySelectorAll('[data-review-choice-feedback]')],
+      routes: [...form.querySelectorAll('[data-review-explanation] [data-review-when]')],
+      feedback: form.querySelector('[data-review-feedback]'),
+      explanation: form.querySelector('[data-review-explanation]'),
+      hint: form.querySelector('details[data-review-hint]')
+    };
+    questions.set(form.id, question);
+    if (exam) {
+      if (!exams.has(exam)) exams.set(exam, []);
+      exams.get(exam).push(question);
+    }
+  }
+
+  function validSelection(question, selection) {
+    if (question.field) return Array.isArray(selection) && selection.length === 1 &&
+      shortText(selection[0]) && (!question.numeric || !!decimal(selection[0]));
+    return Array.isArray(selection) && selection.length > 0 &&
+      (question.kind !== 'single' || selection.length === 1) &&
+      new Set(selection).size === selection.length &&
+      selection.every(id => question.optionIds.has(id));
+  }
+
+  function isCorrect(question, selection) {
+    if (question.numeric) return inRange(decimal(selection[0]), question.numeric, question.tolerance);
+    if (question.field) return question.answer.has(literal(selection[0]));
+    return question.answer.size === selection.length &&
+      selection.every(id => question.answer.has(id));
+  }
+
+  function resultsAvailable(exam) {
+    return !exam || ['finished', 'elapsed'].includes(exam.dataset.reviewExamPhase);
+  }
+
+  function grade(question, record, selection) {
+    record.s = selection;
+    record.n += 1;
+    if (record.f === null) record.f = isCorrect(question, selection);
+    delete record.draft;
+  }
+
+  // v1 仅含选项，v2 保存判分记录，v3 增加练习草稿和可携带的试卷状态。
+  function normalize(id, value) {
+    const question = questions.get(id);
+    if (!question) return null;
+    if (Array.isArray(value)) {
+      return validSelection(question, value)
+        ? { s: value, n: 1, f: isCorrect(question, value), h: false, star: false, later: false }
+        : null;
+    }
+    if (!value || typeof value !== 'object') return null;
+    const selection = value.s ?? null;
+    if (selection !== null && !validSelection(question, selection)) return null;
+    const draft = value.draft;
+    const editable = Array.isArray(draft) && (!draft.length || validSelection(question, draft) ||
+      (question.field && draft.length === 1 && shortText(draft[0])));
+    return {
+      s: selection,
+      draft: editable && (!question.exam || draft.length) ? draft : undefined,
+      n: Number.isSafeInteger(value.n) && value.n > 0 ? value.n : (selection ? 1 : 0),
+      f: typeof value.f === 'boolean' ? value.f : (selection ? isCorrect(question, selection) : null),
+      h: value.h === true,
+      star: value.star === true,
+      later: value.later === true
+    };
+  }
+
+  function encode(portable = false) {
+    const timers = [];
+    if (portable) {
+      for (const exam of exams.keys()) {
+        const detail = {};
+        exam.dispatchEvent(new CustomEvent('review:exam-snapshot', { detail }));
+        if (detail.state) timers.push([exam.id, detail.state]);
+      }
+    }
+    return JSON.stringify({ version: 3, reviewId, last: lastSection, responses: [...records], ratings: [...ratings],
+      checks: [...checkedSteps], timers: portable ? timers : undefined });
+  }
+
+  function decode(raw) {
+    const data = JSON.parse(raw);
+    if (!data || ![1, 2, 3].includes(data.version) || data.reviewId !== reviewId ||
+        !Array.isArray(data.responses)) throw new Error('进度文件与本书不匹配');
+    const result = new Map();
+    for (const entry of data.responses) {
+      if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== 'string') continue;
+      const record = normalize(entry[0], entry[1]);
+      if (record) result.set(entry[0], record);
+    }
+    const last = typeof data.last === 'string' && sections.some(section => section.id === data.last)
+      ? data.last : null;
+    const timers = new Map();
+    if (Array.isArray(data.timers)) {
+      for (const row of data.timers) {
+        if (Array.isArray(row) && row.length === 2 && typeof row[0] === 'string') timers.set(row[0], row[1]);
+      }
+    }
+    const self = new Map();
+    if (Array.isArray(data.ratings)) {
+      for (const row of data.ratings) {
+        if (Array.isArray(row) && row.length === 2 && selfItems.has(row[0]) &&
+            ['again', 'known'].includes(row[1])) self.set(row[0], row[1]);
+      }
+    }
+    const checks = new Map();
+    if (Array.isArray(data.checks)) for (const row of data.checks) {
+      if (!Array.isArray(row) || !rubrics.has(row[0]) || !Array.isArray(row[1])) continue;
+      const ids = rubrics.get(row[0]).steps.map(step => step.id);
+      if (row[1].every(id => ids.includes(id))) checks.set(row[0], [...new Set(row[1])]);
+    }
+    return { records: result, last, timers, ratings: self, checks, skipped: data.responses.length - result.size };
+  }
+
+  // 进度与各卷计时分别存储。写入任意一项之前，先核对整本书是否已被另一页更新。
+  document.addEventListener('review:before-save', event => {
+    try {
+      if (localStorage.getItem(key) !== lastSaved) event.preventDefault();
+    } catch {
+      event.detail.unavailable = true;
+      event.preventDefault();
+    }
+  });
+  const persistenceWarning = '浏览器无法保存进度。当前页面仍可练习，请在关闭前导出进度。';
+  const conflictWarning = '另一个页面已更新进度。为避免覆盖，请先导出本页进度再刷新。';
+  function save() {
+    try {
+      const detail = {};
+      if (!document.dispatchEvent(new CustomEvent('review:before-save', { cancelable: true, detail }))) {
+        announce(detail.unavailable ? persistenceWarning : conflictWarning);
+        return;
+      }
+      const snapshot = encode();
+      localStorage.setItem(key, snapshot);
+      lastSaved = snapshot;
+    } catch {
+      announce(persistenceWarning);
+    }
+  }
+
+  function renderFlags(question) {
+    const record = records.get(question.form.id);
+    for (const [button, flag] of question.flags) {
+      button.setAttribute('aria-pressed', String(record?.[flag] === true));
+    }
+  }
+
+  function mediaState(question) {
+    let pending = false;
+    for (const el of question.plates) {
+      if (!el || !el.isConnected) return 'failed';
+      if (el.matches('img')) {
+        if (!el.complete) pending = true;
+        else if (!el.naturalWidth || !el.naturalHeight) return 'failed';
+      } else if (el.matches('svg')) {
+        if (!el.viewBox?.baseVal.width || !el.viewBox.baseVal.height) return 'failed';
+      } else if (!el.width || !el.height) return 'failed';
+    }
+    return pending ? 'loading' : '';
+  }
+
+  function renderQuestion(question) {
+    const record = records.get(question.form.id);
+    const blocked = mediaState(question);
+    const graded = !blocked && resultsAvailable(question.exam);
+    question.form.toggleAttribute('data-review-media-blocked', !!blocked);
+    const running = question.exam?.dataset.reviewExamPhase === 'running';
+    const disabled = !!blocked || (!!question.exam && !running);
+    const editing = !question.exam && record?.draft !== undefined;
+    const selection = editing || running ? record?.draft : graded ? record?.s : null;
+    if (question.field) {
+      const value = selection?.[0] ?? '';
+      if (question.field.value !== value) question.field.value = value;
+      question.field.disabled = disabled;
+    }
+    for (const choice of question.choices) {
+      choice.checked = selection?.includes(choice.value) ?? false;
+      if (question.exam || question.plates.length) choice.disabled = disabled;
+    }
+    if (question.exam || question.plates.length) {
+      for (const button of question.form.querySelectorAll('button:not([type]), [type="submit"], [data-review-retry]')) {
+        button.disabled = disabled;
+      }
+    }
+    if (question.explanation) question.explanation.hidden = !graded || editing || (!question.exam && !selection);
+    if (question.field && !question.exam) {
+      const panel = question.explanation?.closest('details.review-answer');
+      if (panel) panel.hidden = !!question.explanation.hidden;
+    }
+    for (const note of question.notes) {
+      note.hidden = !graded || editing || !selection?.includes(note.dataset.reviewChoiceFeedback);
+    }
+    const outcome = !graded || editing || !selection ? null : isCorrect(question, selection) ? 'correct' : 'wrong';
+    for (const route of question.routes) route.hidden = route.dataset.reviewWhen !== outcome;
+    if (question.feedback) {
+      let message = '';
+      if (editing) message = record.s ? '已修改，重新提交后更新成绩' : '尚未提交';
+      else if (graded && selection) message = isCorrect(question, selection) ? '答对了' : '答案有误，请查看解析';
+      else if (graded && question.exam) message = '本题未作答';
+      else if (running && selection) message = '已记录，交卷后统一判分';
+      if ((editing || running) && selection?.length && !validSelection(question, selection)) {
+        message = invalidInput(question);
+      }
+      question.feedback.textContent = blocked === 'failed' ? '必需的题图不可用，暂停本题判分。请核对图版。' :
+        blocked ? '正在载入题图，载入后可答题。' : message;
+    }
+    renderFlags(question);
+  }
+
+  function linkTo(form, suffix, preferTarget) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    const target = preferTarget && form.dataset.reviewTarget;
+    const anchor = target && document.getElementById(target) ? target : form.id;
+    link.href = '#' + encodeURIComponent(anchor);
+    link.textContent = (form.dataset.topic || '查看题目') +
+      (form.dataset.reviewLabel ? ' · ' + form.dataset.reviewLabel : '（' + form.id + '）') + (suffix || '');
+    item.append(link);
+    if (anchor !== form.id) {
+      const original = document.createElement('a');
+      original.href = '#' + encodeURIComponent(form.id);
+      original.textContent = '回原题';
+      original.setAttribute('aria-label', '回原题 ' + (form.dataset.reviewLabel || form.id));
+      item.append(original);
+    }
+    return item;
+  }
+
+  function renderCount(answered, wrong) {
+    if (!progress) return;
+    const drafts = [...records].filter(([id, record]) => !questions.get(id).exam && record.draft?.length).length;
+    progress.textContent = (selfItems.size ? '客观题已完成 ' : '已完成 ') + answered + ' / ' + questions.size +
+      '，当前答对 ' + (answered - wrong) + (drafts ? '，待提交 ' + drafts : '');
+  }
+
+  let completed = 0;
+  let errors = 0;
+  function renderSaved() {
+    if (!savedBox) return;
+    savedBox.replaceChildren();
+    for (const [id, record] of records) {
+      if (record.star || record.later) {
+        savedBox.append(linkTo(questions.get(id).form, record.later ? ' · 待复习' : ''));
+      }
+    }
+    for (const [id, value] of ratings) {
+      if (value === 'again') savedBox.append(linkTo(selfItems.get(id), ' · 还要练', false));
+    }
+    if (!savedBox.children.length) {
+      const item = document.createElement('li');
+      item.textContent = '暂无收藏或待复习';
+      savedBox.append(item);
+    }
+  }
+
+  function renderRatings() {
+    let again = 0;
+    for (const [id, item] of selfItems) {
+      const rating = ratings.get(id);
+      const rubric = rubrics.get(id);
+      if (rubric) {
+        const marks = checkedSteps.get(id) || [];
+        for (const step of rubric.steps) step.checked = marks.includes(step.id);
+        rubric.count.textContent = '已核对 ' + marks.length + ' / ' + rubric.steps.length + ' 项';
+      }
+      if (rating === 'again') again++;
+      for (const button of item.querySelectorAll('[data-review-rate]')) {
+        button.setAttribute('aria-pressed', String(rating === button.dataset.reviewRate));
+      }
+    }
+    if (selfProgress) {
+      selfProgress.textContent = '主观题自评 ' + ratings.size + ' / ' + selfItems.size +
+        '，还要练 ' + again;
+    }
+  }
+
+  for (const item of document.querySelectorAll('[data-review-self][id]')) {
+    if (!item.id || invalid.has(item.id) || item.closest('[data-review-exam]')) continue;
+    selfItems.set(item.id, item);
+    const steps = [...item.querySelectorAll('input[type="checkbox"][data-review-step]')];
+    const count = item.querySelector('output[data-review-rubric-progress]');
+    if (steps.length && count && steps.every(step => step.id && !invalid.has(step.id))) {
+      rubrics.set(item.id, { steps, count });
+      for (const step of steps) step.addEventListener('change', () => {
+        checkedSteps.set(item.id, steps.filter(el => el.checked).map(el => el.id));
+        renderRatings();
+        save();
+      });
+    }
+    for (const button of item.querySelectorAll('button[data-review-rate]')) {
+      const value = button.dataset.reviewRate;
+      if (!['known', 'again'].includes(value)) continue;
+      button.addEventListener('click', () => {
+        if (ratings.get(item.id) === value) ratings.delete(item.id);
+        else ratings.set(item.id, value);
+        renderRatings();
+        renderSaved();
+        save();
+      });
+    }
+  }
+
+  function renderProgress() {
+    const answered = [...records].filter(([id, record]) => record.s && !mediaState(questions.get(id)) && resultsAvailable(questions.get(id).exam));
+    const wrong = answered.filter(([id, record]) => !isCorrect(questions.get(id), record.s));
+    completed = answered.length;
+    errors = wrong.length;
+    renderCount(completed, errors);
+
+    if (mistakes) {
+      mistakes.replaceChildren();
+      if (!wrong.length) {
+        const item = document.createElement('li');
+        item.textContent = answered.length ? '当前没有错题' : '完成练习后查看错题';
+        mistakes.append(item);
+      }
+      for (const [id, record] of wrong) {
+        mistakes.append(linkTo(questions.get(id).form, record.draft ? ' · 重做中' : '', true));
+      }
+    }
+
+    if (topicsBox) {
+      const groups = new Map();
+      for (const [id, question] of questions) {
+        const topic = question.form.dataset.topic || '未归类';
+        if (!groups.has(topic)) groups.set(topic, { total: 0, answered: 0, first: 0, current: 0, hinted: 0 });
+        const group = groups.get(topic);
+        group.total++;
+        const record = records.get(id);
+        if (record?.h) group.hinted++;
+        if (!record?.s || mediaState(question) || !resultsAvailable(question.exam)) continue;
+        group.answered++;
+        if (record.f) group.first++;
+        if (isCorrect(question, record.s)) group.current++;
+      }
+      topicsBox.replaceChildren();
+      for (const [topic, group] of groups) {
+        const item = document.createElement('li');
+        const name = document.createElement('span');
+        name.textContent = topic;
+        const stat = document.createElement('span');
+        const pending = group.total - group.answered;
+        const parts = [];
+        if (group.answered) {
+          parts.push('首次答对 ' + group.first + '/' + group.answered,
+                     '当前答对 ' + group.current + '/' + group.answered);
+        }
+        if (group.hinted) parts.push('看提示 ' + group.hinted);
+        if (pending) parts.push('待诊断 ' + pending);
+        stat.textContent = parts.join('，');
+        item.append(name, stat);
+        topicsBox.append(item);
+      }
+    }
+
+    renderSaved();
+  }
+
+  function invalidInput(question) {
+    if (question.numeric) return '请只填十进制数，可用 e 指数（−300 至 300）。格式无效按未答处理。';
+    return question.field ? '请填写 1 至 120 个字符' : '请选择答案后提交';
+  }
+  for (const question of questions.values()) {
+    const { form, choices, feedback, explanation, exam } = question;
+    function refreshPlate() {
+      const record = records.get(form.id);
+      if (exam && resultsAvailable(exam) && !mediaState(question) && record?.draft && validSelection(question, record.draft)) {
+        grade(question, record, record.draft);
+        save();
+      }
+      renderQuestion(question);
+      if (exam) renderResult(exam, exams.get(exam));
+      renderProgress();
+    }
+    for (const plate of question.plates) {
+      if (!plate?.matches('img')) continue;
+      plate.addEventListener('load', refreshPlate);
+      plate.addEventListener('error', refreshPlate);
+    }
+    // 计时中只保存草稿。交卷时用最后一次选择判分，不要求逐题点提交。
+    function selectedChoices() {
+      if (question.field) return question.field.value.trim() ? [question.field.value] : [];
+      return choices.filter(choice => choice.checked).map(choice => choice.value);
+    }
+    function saveDraft(selection, confirmed = false) {
+      if (exam.dataset.reviewExamPhase !== 'running') return;
+      const record = records.get(form.id) ?? blank();
+      record.s = null;
+      record.draft = selection.length ? selection : undefined;
+      records.set(form.id, record);
+      if (feedback) {
+        const message = confirmed ? '本题已确认，交卷前仍可修改' : '已记录，交卷后统一判分';
+        feedback.textContent = selection.length ? (validSelection(question, selection) ? message : invalidInput(question)) : '';
+      }
+      save();
+    }
+    function onEdit() {
+      if (mediaState(question)) return renderQuestion(question);
+      const selection = selectedChoices();
+      if (exam) return saveDraft(selection);
+      const record = records.get(form.id) ?? blank();
+      if (record.s && record.draft === undefined) {
+        for (const panel of form.querySelectorAll('details.review-answer')) panel.open = false;
+      }
+      record.draft = selection;
+      records.set(form.id, record);
+      renderQuestion(question);
+      renderCount(completed, errors);
+      save();
+    }
+    for (const choice of choices) choice.addEventListener('change', onEdit);
+    if (question.field) {
+      question.field.maxLength = 120;
+      question.field.addEventListener('input', onEdit);
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (mediaState(question)) return renderQuestion(question);
+      if (exam && exam.dataset.reviewExamPhase !== 'running') return;
+      const selection = selectedChoices();
+      if (!validSelection(question, selection)) {
+        if (feedback) feedback.textContent = invalidInput(question);
+        return;
+      }
+      if (exam) return saveDraft(selection, true);
+      const record = records.get(form.id) ?? blank();
+      grade(question, record, selection);
+      records.set(form.id, record);
+      renderQuestion(question);
+      renderProgress();
+      save();
+    });
+
+    form.querySelector('[data-review-retry]')?.addEventListener('click', () => {
+      if (exam && exam.dataset.reviewExamPhase !== 'running') return;
+      const record = records.get(form.id);
+      if (record && exam) delete record.draft;
+      else if (record) record.draft = [];
+      for (const choice of choices) choice.checked = false;
+      if (question.field) {
+        question.field.value = '';
+        if (!exam) renderQuestion(question);
+        question.field.focus();
+      }
+      for (const panel of form.querySelectorAll('details.review-answer, details[data-review-hint]')) panel.open = false;
+      for (const note of question.notes) note.hidden = true;
+      for (const route of question.routes) route.hidden = true;
+      if (explanation) explanation.hidden = true;
+      if (feedback) feedback.textContent = '可以重新作答';
+      renderProgress();
+      save();
+      choices[0]?.focus();
+    });
+
+    question.hint?.addEventListener('toggle', () => {
+      if (!question.hint.open) return;
+      const record = records.get(form.id) ?? blank();
+      if (record.s || record.h) return;
+      record.h = true;
+      records.set(form.id, record);
+      renderProgress();
+      save();
+    });
+
+    for (const [button, flag] of question.flags) {
+      button.addEventListener('click', () => {
+        const record = records.get(form.id) ?? blank();
+        record[flag] = !record[flag];
+        records.set(form.id, record);
+        renderFlags(question);
+        renderSaved();
+        save();
+      });
+    }
+  }
+
+  try {
+    const saved = lastSaved = localStorage.getItem(key);
+    if (saved) {
+      const loaded = decode(saved);
+      records = loaded.records;
+      ratings = loaded.ratings;
+      checkedSteps = loaded.checks;
+      lastSection = loaded.last;
+    }
+  } catch {
+    announce('未能读取浏览器中的进度。你仍可练习，或导入进度文件。');
+  }
+
+  function renderAll() {
+    for (const question of questions.values()) renderQuestion(question);
+    renderRatings();
+    renderProgress();
+  }
+
+  // 分值先换为整数百分之一分，避免浮点累加误差。
+  function scoreUnits(raw) {
+    if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) return null;
+    const value = Math.round(Number(raw) * 100);
+    return Number.isSafeInteger(value) && value > 0 ? value : null;
+  }
+  // 分数只涵盖明确给出分值且整题判分的客观题。主观题留给学生自评。
+  function renderResult(exam, items) {
+    const output = exam.querySelector('[data-review-result]');
+    if (!output) return;
+    output.replaceChildren();
+    output.hidden = !resultsAvailable(exam) || !items.length;
+    if (output.hidden) return;
+    if (items.some(mediaState)) {
+      output.textContent = '必需的题图尚未载入或不可用，暂不显示整卷成绩。';
+      return;
+    }
+    const pending = [];
+    let correct = 0, unanswered = 0, total = 0, earned = 0;
+    const declared = exam.dataset.reviewTotal;
+    const count = exam.dataset.reviewCount;
+    const incomplete = items.length !== exam.querySelectorAll('form[data-review-question]').length ||
+      (count !== undefined && Number(count) !== items.length);
+    let weighted = !incomplete;
+    for (const question of items) {
+      const form = question.form;
+      const points = scoreUnits(form.dataset.reviewPoints);
+      if (points === null) weighted = false;
+      total += points;
+      const selection = records.get(form.id)?.s;
+      if (selection && isCorrect(question, selection)) {
+        correct++;
+        earned += points;
+      } else {
+        if (!selection) unanswered++;
+        pending.push(linkTo(form, selection ? ' · 答错' : ' · 未答', false));
+      }
+    }
+    if (!Number.isSafeInteger(total) || (declared !== undefined && scoreUnits(declared) !== total)) weighted = false;
+    const showWarning = incomplete || declared !== undefined || items.some(q => q.form.hasAttribute('data-review-points'));
+    const score = weighted ? ' ' + earned / 100 + ' / ' + total / 100 + ' 分' :
+      showWarning ? '（题量或分值配置有误，仅统计有效题）' : '';
+    const title = document.createElement('strong');
+    title.textContent = '客观题' + score + ' · 答对 ' + correct + ' · 答错 ' +
+      (pending.length - unanswered) + ' · 未答 ' + unanswered;
+    output.append(title);
+    if (pending.length) {
+      const list = document.createElement('ul');
+      list.append(...pending);
+      output.append(list);
+    }
+  }
+
+  for (const [exam, items] of exams) {
+    // 只重绘当前试卷，避免打断其他试卷和随堂练习的作答。
+    exam.addEventListener('review:exam-phase', event => {
+      let changed = false;
+      for (const question of items) {
+        const record = records.get(question.form.id);
+        if (record && event.detail.reset) {
+          record.s = null;
+          delete record.draft;
+          changed = true;
+        } else if (record?.draft && resultsAvailable(exam) && !mediaState(question)) {
+          if (validSelection(question, record.draft)) grade(question, record, record.draft);
+          else {
+            record.s = null;
+            delete record.draft;
+          }
+          changed = true;
+        } else if (record?.s && exam.dataset.reviewExamPhase === 'running') {
+          // 兼容旧版计时中已经逐题提交的选择。
+          record.draft = record.s;
+          record.s = null;
+          changed = true;
+        }
+        renderQuestion(question);
+      }
+      renderResult(exam, items);
+      if (changed || resultsAvailable(exam)) renderProgress();
+      if (changed) save();
+    });
+  }
+  renderAll();
+
+  // 只在首次搜索时整理可检索文字。保留原始正文，不改 DOM，不索引题解和答题反馈。
+  const compact = text => text.normalize('NFC').replace(/\s+/g, '').toLocaleLowerCase();
+  let searchIndex;
+  function buildIndex() {
+    const chunks = new Map(sections.map(section => [section, new Map()]));
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      const section = parent.closest('[data-review-section]');
+      if (!section || !chunks.has(section) || parent.closest(
+        'script, style, noscript, .review-zoom, .review-back-nav, [data-review-explanation], [data-review-feedback], [data-review-result], ' +
+        'details.review-answer, [data-review-hint], [data-review-choice-feedback], [data-review-exam-status], [data-review-clock], [data-review-toggle-answers]'
+      )) continue;
+      // 行内术语与原句一同搜索。释义、相邻段落和不同表格单元各自独立。
+      const block = parent.closest('.review-definition, h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, legend, ' +
+        'caption, th, td, pre, figcaption, blockquote, div, [data-review-section]') || section;
+      const parts = chunks.get(section);
+      if (!parts.has(block)) parts.set(block, []);
+      parts.get(block).push(node.nodeValue);
+    }
+    const index = new Map();
+    for (const [section, parts] of chunks) {
+      index.set(section, [...parts.values()].map(nodes => compact(nodes.join(''))).join('\n'));
+    }
+    return index;
+  }
+  const initiallyHidden = new Set(sections.filter(section => section.hidden));
+  search?.addEventListener('input', () => {
+    const query = compact(search.value);
+    if (query && !searchIndex) searchIndex = buildIndex();
+    let count = 0;
+    const visible = new Set();
+    for (const section of sections) {
+      if (initiallyHidden.has(section) || (query && !searchIndex.get(section).includes(query))) continue;
+      count++;
+      for (let node = section; node && !visible.has(node); node = node.parentElement?.closest('[data-review-section]')) {
+        visible.add(node);
+      }
+    }
+    for (const section of sections) {
+      if (initiallyHidden.has(section)) continue;
+      section.hidden = !visible.has(section);
+      section.toggleAttribute('data-review-filtered', section.hidden);
+    }
+    announce(query ? (count ? '匹配章节 ' + count + ' 个' : '没有匹配章节，请换个关键词') : '');
+  });
+
+  function hiddenAncestor(node) {
+    for (let section = node.closest('[data-review-section]'); section;
+         section = section.parentElement?.closest('[data-review-section]')) {
+      if (section.hidden) return true;
+    }
+    return false;
+  }
+
+  function revealAnchor(hash = location.hash) {
+    let id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (hiddenAncestor(target) && search) {
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
+    }
+    if (target.closest('details.review-answer[hidden]')) return;
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', () => revealAnchor());
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash && link.hash === location.hash) revealAnchor(link.hash);
+  });
+
+  let scrollFrame = 0;
+  function trackPosition() {
+    scrollFrame = 0;
+    if (search?.value.trim()) return;
+    let current = null;
+    for (const section of sections) {
+      if (section.hidden || !section.getClientRects().length) continue;
+      if (section.getBoundingClientRect().top > 160) break;
+      current = section;
+    }
+    if (current?.id && current.id !== lastSection) {
+      lastSection = current.id;
+      save();
+    }
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(trackPosition);
+  }, { passive: true });
+
+  if (!location.hash && lastSection) {
+    const target = document.getElementById(lastSection);
+    if (target) {
+      target.scrollIntoView();
+      announce('已回到上次阅读位置。');
+    }
+  }
+
+  document.querySelector('[data-review-export]')?.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([encode(true)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'review-progress-' + reviewId.replace(/[\\/:*?"<>|\s]+/g, '-') + '.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    announce('已导出当前答题进度');
+  });
+
+  document.querySelector('[data-review-import]')?.addEventListener('change', async event => {
+    const input = event.currentTarget;
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      const imported = decode(await file.text());
+      let added = 0;
+      // 只补齐空白记录。考试以整卷为单位，不能向正在作答的试卷混入另一份答案。
+      for (const [id, record] of imported.records) {
+        const question = questions.get(id);
+        if (question.exam || records.has(id)) continue;
+        records.set(id, record);
+        renderQuestion(question);
+        added++;
+      }
+      for (const [exam, items] of exams) {
+        if (exam.dataset.reviewExamPhase !== 'ready' ||
+            items.some(item => records.has(item.form.id))) continue;
+        const ids = items.map(item => item.form.id).filter(id => imported.records.has(id));
+        const state = imported.timers.get(exam.id);
+        if (!state && ids.some(id => imported.records.get(id).s || imported.records.get(id).draft)) continue;
+        const detail = { state, apply: false, accepted: false };
+        if (state) {
+          exam.dispatchEvent(new CustomEvent('review:exam-restore', { detail }));
+          if (!detail.accepted) continue;
+        }
+        for (const id of ids) records.set(id, imported.records.get(id));
+        added += ids.length;
+        if (state) {
+          detail.apply = true;
+          exam.dispatchEvent(new CustomEvent('review:exam-restore', { detail }));
+        } else {
+          for (const item of items) renderFlags(item);
+        }
+      }
+      let importedRatings = 0;
+      let importedChecks = 0;
+      for (const [id, checks] of imported.checks) {
+        if (checkedSteps.has(id)) continue;
+        checkedSteps.set(id, checks);
+        importedChecks++;
+      }
+      for (const [id, value] of imported.ratings) {
+        if (!ratings.has(id)) {
+          ratings.set(id, value);
+          importedRatings++;
+        }
+      }
+      renderRatings();
+      renderProgress();
+      const skipped = imported.skipped + imported.records.size - added;
+      if (!lastSection && imported.last && !location.hash) {
+        lastSection = imported.last;
+        document.getElementById(lastSection)?.scrollIntoView();
+      }
+      announce('已补入 ' + added + ' 道题的进度' + (importedRatings ? '、' + importedRatings + ' 条自评' : '') +
+        (importedChecks ? '、' + importedChecks + ' 份核对记录' : '') +
+        (skipped ? '，跳过 ' + skipped + ' 条已有或不兼容的记录' : ''));
+      save();
+    } catch {
+      announce('导入失败，请选择本书导出的进度文件');
+    } finally {
+      input.value = '';
+    }
+  });
+})();</script>
+<script>(() => {
+  'use strict';
+
+  let openTerm;
+  function closeTerm() {
+    if (!openTerm) return;
+    openTerm.panel.hidden = true;
+    openTerm.button.setAttribute('aria-expanded', 'false');
+    openTerm = null;
+  }
+
+  for (const button of document.querySelectorAll('button[data-review-term][aria-controls]')) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) continue;
+    button.addEventListener('click', () => {
+      const wasOpen = openTerm?.button === button;
+      closeTerm();
+      if (wasOpen) return;
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      openTerm = { button, panel };
+    });
+  }
+  document.addEventListener('click', event => {
+    if (openTerm && !openTerm.button.contains(event.target) &&
+        !openTerm.panel.contains(event.target)) closeTerm();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !openTerm) return;
+    const { button } = openTerm;
+    closeTerm();
+    button.focus();
+  });
+
+  const book = document.body.dataset.reviewId;
+  if (!book) console.warn('缺少 body[data-review-id]：限时考试的计时无法跨刷新恢复。');
+  for (const exam of document.querySelectorAll('[data-review-exam][id]')) {
+    const duration = Number(exam.dataset.reviewSeconds);
+    const clock = exam.querySelector('[data-review-clock]');
+    const status = exam.querySelector('[data-review-exam-status]');
+    const start = exam.querySelector('[data-review-start]');
+    const finish = exam.querySelector('[data-review-finish]');
+    const reset = exam.querySelector('[data-review-reset]');
+    if (!Number.isSafeInteger(duration) || duration <= 0 || duration > 86400 ||
+        !clock || !status || !start || !finish || !reset) continue;
+
+    const key = book ? 'college-review:exam:v1:' + JSON.stringify([book, exam.id]) : null;
+    let state = { phase: 'ready', deadline: null, remaining: duration };
+    let interval;
+    let storageAvailable = Boolean(key);
+    let lastSaved = null;
+    let conflict = false;
+    function validState(saved) {
+      return saved && ['running', 'finished', 'elapsed'].includes(saved.phase) &&
+        (saved.duration == null || saved.duration === duration) &&
+        (saved.phase !== 'running' || (Number.isSafeInteger(saved.deadline) &&
+          saved.deadline <= Date.now() + duration * 1000)) &&
+        Number.isInteger(saved.remaining) && saved.remaining >= 0 && saved.remaining <= duration;
+    }
+    if (storageAvailable) {
+      try {
+        lastSaved = localStorage.getItem(key);
+        const saved = JSON.parse(lastSaved);
+        if (validState(saved)) state = saved;
+      } catch {
+        storageAvailable = lastSaved !== null;
+      }
+    }
+
+    document.addEventListener('review:before-save', event => {
+      if (!storageAvailable || event.defaultPrevented) return;
+      try {
+        if (localStorage.getItem(key) !== lastSaved) event.preventDefault();
+      } catch {
+        event.detail.unavailable = true;
+        event.preventDefault();
+      }
+    });
+
+    function save() {
+      if (!storageAvailable) return;
+      try {
+        const detail = {};
+        if (!document.dispatchEvent(new CustomEvent('review:before-save', { cancelable: true, detail }))) {
+          conflict = !detail.unavailable;
+          if (!conflict) storageAvailable = false;
+          return;
+        }
+        conflict = false;
+        const snapshot = state.phase === 'ready' ? null : JSON.stringify({ ...state, duration });
+        if (snapshot === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, snapshot);
+        lastSaved = snapshot;
+      } catch {
+        storageAvailable = false;
+      }
+    }
+
+    function secondsLeft() {
+      if (state.phase !== 'running') return state.remaining;
+      return Math.max(0, Math.min(duration, Math.ceil((state.deadline - Date.now()) / 1000)));
+    }
+
+    function printTime(seconds) {
+      const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const fraction = String(seconds % 60).padStart(2, '0');
+      const label = minutes + ':' + fraction;
+      if (clock.textContent !== label) clock.textContent = label;
+    }
+
+    function render(resetAnswers = false) {
+      exam.dataset.reviewExamPhase = state.phase;
+      printTime(secondsLeft());
+      start.disabled = state.phase !== 'ready';
+      finish.disabled = state.phase !== 'running';
+      reset.disabled = state.phase === 'ready';
+      const released = state.phase === 'finished' || state.phase === 'elapsed';
+      for (const hint of exam.querySelectorAll('details[data-review-hint]')) {
+        hint.open = false;
+        hint.hidden = !released;
+      }
+      for (const answer of exam.querySelectorAll('details.review-answer')) {
+        answer.open = false;
+        answer.hidden = !released;
+      }
+      for (const button of exam.querySelectorAll('[data-review-toggle-answers]')) {
+        button.hidden = !released;
+        button.setAttribute('aria-pressed', 'false');
+        button.textContent = '展开全部答案';
+      }
+      const messages = {
+        ready: '点击「开始计时」后作答。',
+        running: '计时中。作答会自动记录，交卷或到时后统一判分。',
+        finished: '已交卷。可查看结果，逐题展开解析。',
+        elapsed: '时间到，已自动交卷。可查看结果，逐题展开解析。'
+      };
+      status.textContent = messages[state.phase] +
+        (conflict ? ' 另一个页面已有更新，本页未保存。请先导出进度再刷新。' :
+          storageAvailable ? '' : ' 此页面的计时无法跨刷新恢复。');
+      exam.dispatchEvent(new CustomEvent('review:exam-phase', { detail: { reset: resetAnswers } }));
+    }
+
+    function stop(phase) {
+      const remaining = secondsLeft();
+      clearInterval(interval);
+      state = { phase, deadline: null, remaining };
+      save();
+      render();
+    }
+
+    function tick() {
+      if (state.phase !== 'running') return;
+      const left = secondsLeft();
+      if (left === 0) stop('elapsed');
+      else printTime(left);
+    }
+
+    // 浏览器可能推迟后台标签的计时回调。改选、交卷、重置前用真实截止时间复核。
+    function checkDeadline(event) {
+      if (state.phase !== 'running' || secondsLeft() > 0) return;
+      if (event.type === 'submit') event.preventDefault();
+      event.stopImmediatePropagation();
+      stop('elapsed');
+    }
+    exam.addEventListener('input', checkDeadline, true);
+    exam.addEventListener('change', checkDeadline, true);
+    exam.addEventListener('submit', checkDeadline, true);
+    for (const button of exam.querySelectorAll('[data-review-reset], [data-review-finish], [data-review-retry]')) {
+      button.addEventListener('click', checkDeadline, true);
+    }
+
+    exam.addEventListener('review:exam-snapshot', event => {
+      tick();
+      if (state.phase !== 'ready') event.detail.state = { ...state, duration };
+    });
+    exam.addEventListener('review:exam-restore', event => {
+      const saved = event.detail.state;
+      if (state.phase !== 'ready' || !validState(saved)) return;
+      event.detail.accepted = true;
+      if (!event.detail.apply) return;
+      state = { phase: saved.phase, deadline: saved.deadline, remaining: saved.remaining };
+      if (state.phase === 'running' && secondsLeft() === 0) {
+        state = { phase: 'elapsed', deadline: null, remaining: 0 };
+      }
+      save();
+      render();
+      if (state.phase === 'running') interval = setInterval(tick, 250);
+    });
+
+    start.addEventListener('click', () => {
+      if (state.phase !== 'ready') return;
+      state = { phase: 'running', deadline: Date.now() + duration * 1000, remaining: duration };
+      save();
+      render();
+      interval = setInterval(tick, 250);
+      finish.focus();
+    });
+    finish.addEventListener('click', () => {
+      if (state.phase !== 'running') return;
+      stop('finished');
+      reset.focus();
+    });
+    reset.addEventListener('click', () => {
+      if (state.phase === 'ready') return;
+      clearInterval(interval);
+      state = { phase: 'ready', deadline: null, remaining: duration };
+      save();
+      render(true);
+      start.focus();
+    });
+    render();
+    if (state.phase === 'running') {
+      tick();
+      if (state.phase === 'running') interval = setInterval(tick, 250);
+    }
+    document.addEventListener('visibilitychange', tick);
+    window.addEventListener('pageshow', tick);
+  }
+})();</script>
+<script>/* review-enhance.js — 可选增强脚本，全部功能缺失时静默跳过，不影响原有评分与进度。
+   内联到 HTML 底部（review-runtime.js 之后）。依赖 review-reader.css 的样式。
+     1. 顶部阅读进度条
+     2. 答题反馈着色（给 form 写 data-review-state，不改动 review-runtime.js）
+     3. 「展开/收起全部答案」按钮（标记 data-review-toggle-answers）
+     4. 键盘快捷键：/ 搜索、n / p 上下题、? 打开快捷键说明（标记 data-review-help）
+     5. 窄屏默认折叠侧栏学习面板
+     6. 离线大图与原尺寸查看
+     7. 目录定位和局部滚动 */
+(() => {
+  'use strict';
+
+  const doc = document;
+  const body = doc.body;
+  if (!body || !body.classList.contains('review-reader')) return;
+
+  // 章节被搜索隐藏、解析被展开时，图表编号仍对应初始文档顺序。
+  const chapters = [...doc.querySelectorAll('.review-chapter')];
+  const chapterSelector = chapters.length ? '.review-chapter' : '[data-review-section]';
+  const numbered = chapters.length ? chapters : [...doc.querySelectorAll(chapterSelector)];
+  numbered.forEach((chapter, index) => {
+    let figures = 0, tables = 0;
+    for (const item of chapter.querySelectorAll('.review-figure.is-numbered, .review-table.is-numbered')) {
+      if (item.closest(chapterSelector) !== chapter) continue;
+      const figure = item.classList.contains('review-figure');
+      const serial = figure ? ++figures : ++tables;
+      const caption = item.querySelector(figure ? 'figcaption' : 'caption');
+      if (caption) caption.dataset.reviewNumber = item.dataset.reviewNumber || (index + 1) + '-' + serial;
+    }
+  });
+
+  /* 1. 阅读进度条 */
+  if (!doc.querySelector('.review-progressbar')) {
+    const bar = doc.createElement('div');
+    bar.className = 'review-progressbar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.append(doc.createElement('i'));
+    body.prepend(bar);
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const root = doc.documentElement;
+      const max = root.scrollHeight - root.clientHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.setProperty('--review-scroll', ratio.toFixed(4));
+    };
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  /* 2. 答题反馈着色：只读反馈文字，不重复判定逻辑 */
+  const stateOf = text => {
+    if (!text) return '';
+    if (text.includes('答对')) return 'correct';
+    if (text.includes('有误') || text.includes('答错')) return 'wrong';
+    if (text.includes('请选择') || text.includes('请填写') || text.includes('请只填')) return 'empty';
+    return '';
+  };
+  const syncState = form => {
+    const box = form.querySelector('[data-review-feedback]');
+    if (!box) return;
+    const state = stateOf((box.textContent || '').trim());
+    if (state) form.dataset.reviewState = state;
+    else delete form.dataset.reviewState;
+  };
+  for (const form of doc.querySelectorAll('form[data-review-question]')) {
+    const box = form.querySelector('[data-review-feedback]');
+    if (!box) continue;
+    syncState(form);
+    new MutationObserver(() => syncState(form)).observe(box, {
+      childList: true, characterData: true, subtree: true
+    });
+  }
+
+  /* 3. 本章答案一键展开 / 收起 */
+  for (const button of doc.querySelectorAll('[data-review-toggle-answers]')) {
+    const scope = button.closest('[data-review-section], .review-chapter, .review-exercise, [data-review-exam], .review-exam') || doc;
+    const available = () => [...scope.querySelectorAll('details.review-answer')].filter(answer => !answer.closest('[hidden]'));
+    const syncToggle = () => {
+      const answers = available();
+      const open = answers.length > 0 && answers.every(answer => answer.open);
+      button.textContent = open ? '收起全部答案' : '展开全部答案';
+      button.setAttribute('aria-pressed', String(open));
+    };
+    let pending = false;
+    scope.addEventListener('toggle', event => {
+      if (!event.target.matches('details.review-answer') || pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        syncToggle();
+      });
+    }, true);
+    syncToggle();
+    button.addEventListener('click', () => {
+      const answers = available();
+      if (!answers.length) return;
+      const open = answers.some(answer => !answer.open);
+      for (const answer of answers) answer.open = open;
+      syncToggle();
+    });
+  }
+
+  /* 5. 窄屏默认折叠学习面板，回到宽屏再展开 */
+  const panel = doc.querySelector('.review-toc .toc-panel');
+  if (panel && window.matchMedia) {
+    const narrow = window.matchMedia('(max-width: 900px)');
+    const syncPanel = () => { panel.open = !narrow.matches; };
+    syncPanel();
+    if (typeof narrow.addEventListener === 'function') narrow.addEventListener('change', syncPanel);
+  }
+
+  /* 6. 仅显示页面里已有的图。移动同一节点，保留 SVG 的局部引用、位图和 Canvas。 */
+  const viewer = doc.createElement('dialog');
+  if (typeof viewer.showModal === 'function' && doc.querySelector('.review-figure')) {
+    viewer.className = 'review-viewer';
+    viewer.setAttribute('aria-label', '查看大图');
+    viewer.innerHTML = `
+      <div class="review-viewer-head">
+        <strong></strong><span>拖动查看</span><button type="button" data-view="close" aria-label="关闭大图">关闭 ×</button>
+      </div>
+      <div class="review-stage" tabindex="0" aria-label="图像，可用方向键或拖动查看"></div>
+      <div class="review-viewer-tools">
+        <button type="button" data-view="out" aria-label="缩小">−</button>
+        <output aria-live="polite"></output>
+        <button type="button" data-view="in" aria-label="放大">＋</button>
+        <button type="button" data-view="fit">全图</button>
+        <button type="button" data-view="width">适宽</button>
+        <button type="button" data-view="actual" aria-label="原图像素">1:1</button>
+      </div>`;
+    body.append(viewer);
+    const stage = viewer.querySelector('.review-stage');
+    const control = action => viewer.querySelector('[data-view="' + action + '"]');
+    const output = viewer.querySelector('output');
+    let active, drag;
+    const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+    function scale(mode, point) {
+      if (!active) return;
+      const { media, ratio, natural } = active;
+      const box = stage.getBoundingClientRect();
+      const image = media.getBoundingClientRect();
+      const x = point ? point.clientX - box.left : box.width / 2;
+      const y = point ? point.clientY - box.top : box.height / 2;
+      const fx = mode === 'open' ? active.fx : clamp((x + box.left - image.left) / image.width, 0, 1);
+      const fy = mode === 'open' ? active.fy : clamp((y + box.top - image.top) / image.height, 0, 1);
+      const fit = Math.min(box.width, box.height * ratio);
+      const base = natural || fit;
+      const min = Math.min(base, fit);
+      const max = Math.max(min, Math.min(Math.max(natural, box.width * 6), 24000));
+      let width = mode === 'fit' ? min : mode === 'width' ? box.width : mode === 'actual' ? base :
+        mode === 'in' ? image.width * 1.5 : mode === 'out' ? image.width / 1.5 : image.width;
+      if (mode === 'open') width = Math.max(min, Math.min(active.desired, fit * 2.5));
+      width = clamp(width, min, max);
+      active.mode = mode;
+      media.style.setProperty('--view-width', width + 'px');
+      const recenter = mode === 'fit' || mode === 'width';
+      stage.scrollLeft = recenter ? 0 : width * fx - x;
+      stage.scrollTop = recenter ? 0 : (width / ratio) * fy - y;
+      output.value = Math.round(100 * width / base) + '%';
+      control('out').disabled = width <= min + .01;
+      control('in').disabled = width >= max - .01;
+      const movable = stage.scrollWidth > stage.clientWidth || stage.scrollHeight > stage.clientHeight;
+      stage.classList.toggle('is-movable', movable);
+      viewer.querySelector('.review-viewer-head span').hidden = !movable;
+    }
+    function show(media, button, point) {
+      if (active) return;
+      const img = media.matches('img,canvas') ? media : media.querySelector('img,canvas');
+      const rect = media.getBoundingClientRect();
+      if (!(rect.width && rect.height) || (img?.matches('img') && !img.naturalWidth)) return;
+      const mark = doc.createElement('span');
+      mark.style.cssText = 'display:block;height:' + rect.height + 'px';
+      const natural = img?.naturalWidth || (img?.matches('canvas') ? img.width : 0);
+      const ratio = natural ? natural / (img.naturalHeight || img.height) : rect.width / rect.height;
+      const fx = point ? clamp((point.clientX - rect.left) / rect.width, 0, 1) : .5;
+      const fy = point ? clamp((point.clientY - rect.top) / rect.height, 0, 1) : .5;
+      const desired = natural || media.viewBox?.baseVal.width || rect.width;
+      active = { media, mark, button, ratio, natural, fx, fy, desired };
+      viewer.querySelector('strong').textContent = media.getAttribute('aria-label') || img?.alt || '查看大图';
+      control('actual').hidden = !natural;
+      media.replaceWith(mark);
+      stage.append(media);
+      viewer.showModal();
+      doc.documentElement.classList.add('review-viewing');
+      scale('open');
+      stage.focus({ preventScroll: true });
+    }
+    function restore() {
+      if (!active) return;
+      const { media, mark, button } = active;
+      active = drag = null;
+      media.style.removeProperty('--view-width');
+      mark.replaceWith(media);
+      doc.documentElement.classList.remove('review-viewing');
+      button.focus({ preventScroll: true });
+    }
+    function dismiss() {
+      if (viewer.open) viewer.close();
+      restore();
+    }
+    viewer.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+    viewer.addEventListener('close', () => { if (!viewer.open) restore(); });
+    window.addEventListener('beforeprint', dismiss);
+    window.addEventListener('resize', () => { if (active) scale(['fit','width','actual'].includes(active.mode) ? active.mode : 'keep'); });
+    viewer.addEventListener('click', event => {
+      const action = event.target.closest('[data-view]')?.dataset.view;
+      if (action === 'close' || event.target === viewer) dismiss();
+      else if (action) scale(action);
+    });
+    viewer.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const action = ({ '+': 'in', '=': 'in', '-': 'out', '0': 'fit' })[event.key];
+      if (action) { event.preventDefault(); scale(action); }
+    });
+    stage.addEventListener('dblclick', event => scale(control('in').disabled ? 'fit' : 'in', event));
+    stage.addEventListener('dragstart', event => event.preventDefault());
+    stage.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' || event.button || !stage.classList.contains('is-movable')) return;
+      stage.setPointerCapture(event.pointerId);
+      drag = { id: event.pointerId, x: event.clientX + stage.scrollLeft, y: event.clientY + stage.scrollTop };
+    });
+    stage.addEventListener('pointermove', event => {
+      if (event.pointerId !== drag?.id) return;
+      stage.scrollLeft = drag.x - event.clientX;
+      stage.scrollTop = drag.y - event.clientY;
+    });
+    stage.addEventListener('lostpointercapture', () => { drag = null; });
+
+    const targets = ':scope > :is(img,svg,canvas,picture), :scope > :is(.photo-wrap,.review-figure-frame) > :is(img,svg,canvas,picture)';
+    for (const fig of doc.querySelectorAll('figure.review-figure:not([data-review-no-zoom])')) {
+      const items = fig.querySelectorAll(targets);
+      if (items.length !== 1 || fig.closest('a,button,label') ||
+          items[0].matches('[tabindex],[usemap],[aria-hidden="true"]') ||
+          items[0].querySelector('a,button,input,[tabindex]')) continue;
+      const media = items[0];
+      const trigger = doc.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'review-zoom';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.innerHTML = '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12.5 12.5 18 18M5.5 8h5M8 5.5v5"/></svg>放大';
+      const label = media.getAttribute('aria-label') || media.alt || media.querySelector('img')?.alt;
+      if (label) trigger.setAttribute('aria-label', '放大 ' + label);
+      const caption = fig.querySelector('figcaption');
+      if (caption) caption.prepend(trigger);
+      else fig.append(trigger);
+      media.classList.add('review-zoomable');
+      trigger.addEventListener('click', () => show(media, trigger));
+      media.addEventListener('click', event => { if (!active) show(media, trigger, event); });
+      const img = media.matches('img') ? media : media.querySelector('img');
+      if (!img) continue;
+      const check = () => {
+        const failed = img.complete && !img.naturalWidth;
+        trigger.hidden = failed;
+        fig.classList.toggle('is-unavailable', failed);
+      };
+      img.addEventListener('error', check);
+      img.addEventListener('load', check);
+      check();
+    }
+  }
+
+  /* 7. 目录随正文定位。图表、长公式和代码仅在确有横向溢出时显示提示。 */
+  const nav = doc.querySelector('.review-toc nav');
+  if (nav) {
+    const links = new Map();
+    for (const link of nav.querySelectorAll('a[href^="#"]')) {
+      try {
+        const section = doc.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (section) links.set(section, link);
+      } catch { /* 断链由只读检查报告。 */ }
+    }
+    let selected, queued;
+    const locate = () => {
+      queued = false;
+      let current;
+      for (const [section, link] of links) {
+        if (!section.getClientRects().length) continue;
+        if (!current || section.getBoundingClientRect().top <= Math.min(160, innerHeight * .32)) current = link;
+      }
+      if (current === selected) return;
+      selected?.removeAttribute('aria-current');
+      selected = current;
+      selected?.setAttribute('aria-current', 'location');
+      if (selected && nav.scrollWidth > nav.clientWidth && nav.clientWidth && !nav.matches(':focus-within')) {
+        const offset = selected.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+        if (offset < 0 || offset + selected.offsetWidth > nav.clientWidth) {
+          nav.scrollLeft += offset - (nav.clientWidth - selected.offsetWidth) / 2;
+        }
+      }
+    };
+    const update = () => { if (!queued) requestAnimationFrame(locate); queued = true; };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    doc.querySelector('[data-review-search]')?.addEventListener('input', update);
+    locate();
+  }
+  if (window.ResizeObserver) {
+    // 提示会改变容器高度，等当前测量结束再更新，避免浏览器的同步尺寸反馈循环。
+    const observer = new ResizeObserver(entries => requestAnimationFrame(() => {
+      for (const { target } of entries) {
+        const overflow = target.clientWidth > 0 && target.scrollWidth > target.clientWidth + 1;
+        target.toggleAttribute('data-review-overflow', overflow);
+        if (overflow && !target.hasAttribute('tabindex')) {
+          target.tabIndex = 0;
+          target.dataset.reviewScrollFocus = '';
+        } else if (!overflow && target.hasAttribute('data-review-scroll-focus')) {
+          target.removeAttribute('tabindex');
+          delete target.dataset.reviewScrollFocus;
+        }
+      }
+    }));
+    for (const el of doc.querySelectorAll('.review-table, .review-math, .review-derive, .review-figure-frame, .review-reading pre')) observer.observe(el);
+  }
+
+  /* 4. 键盘快捷键 */
+  doc.addEventListener('keydown', event => {
+    if (viewer.open || event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    if (!(target instanceof Element) || target.isContentEditable ||
+        target.matches('textarea, select, input:not([type="radio"], [type="checkbox"])')) return;
+
+    const key = event.key.toLowerCase();
+    if (key === '/') {
+      const search = doc.querySelector('[data-review-search]');
+      if (!search) return;
+      event.preventDefault();
+      const parent = search.closest('details');
+      if (parent) parent.open = true;
+      search.focus();
+      if (typeof search.select === 'function') search.select();
+      return;
+    }
+    if (key === '?') {
+      const help = doc.querySelector('[data-review-help]');
+      if (!help) return;
+      event.preventDefault();
+      if ('open' in help) help.open = !help.open;
+      return;
+    }
+    if (key !== 'n' && key !== 'p') return;
+
+    const targets = 'form[data-review-question], [data-review-self]';
+    const forms = [...doc.querySelectorAll(targets)]
+      .filter(form => form.getClientRects().length);
+    if (!forms.length) return;
+    // 焦点比滚动位置可靠，连续按键时上一题可能还没有滚动到位。
+    let index = forms.indexOf(target.closest(targets));
+    if (index < 0 && window.scrollY > 0) {
+      const line = window.innerHeight * 0.35;
+      const next = forms.findIndex(form => form.getBoundingClientRect().top > line);
+      index = next < 0 ? forms.length - 1 : next - 1;
+      if (key === 'p' && index >= 0 && forms[index].getBoundingClientRect().bottom < line) index++;
+    }
+    const destination = forms[Math.max(0, Math.min(forms.length - 1, index + (key === 'n' ? 1 : -1)))];
+    event.preventDefault();
+    const control = destination.querySelector('textarea[data-review-work], input[name="choice"]:enabled:checked, [data-review-self] > details > summary') ||
+      destination.querySelector('input[name="choice"]:enabled, input[name="response"]:enabled, textarea[data-review-work], button:enabled, details:not([hidden]) > summary');
+    if (!control) destination.tabIndex = -1;
+    (control || destination).focus({ preventScroll: true });
+    destination.scrollIntoView({ block: 'center', behavior: 'auto' });
+  });
+})();</script>
+</body></html>

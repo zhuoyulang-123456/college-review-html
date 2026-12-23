@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="坐标系与函数图像">
+  <title>坐标系与函数图像</title>
+  <!-- 模板：改 path 的 d 与标注点坐标即可换函数；刻度与轴标签按数据范围调整 -->
+  <g stroke-width="1" style="stroke: var(--rule, #d2dfe6)">
+    <path d="M130 30V220M210 30V220M290 30V220M370 30V220"/>
+    <path d="M50 180H390M50 140H390M50 100H390M50 60H390"/>
+  </g>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--ink, #152d43)">
+    <path d="M50 220H392"/>
+    <path d="M50 220V28"/>
+  </g>
+  <path d="M392 220l-9 -5v10zM50 28l-5 9h10z" style="fill: var(--ink, #152d43)"/>
+  <g font-size="12" text-anchor="middle" style="fill: var(--muted, #526a7c); font-family: var(--text-font, system-ui, sans-serif)">
+    <text x="130" y="238">1</text><text x="210" y="238">2</text>
+    <text x="290" y="238">3</text><text x="370" y="238">4</text>
+  </g>
+  <g font-size="12" text-anchor="end" style="fill: var(--muted, #526a7c); font-family: var(--text-font, system-ui, sans-serif)">
+    <text x="40" y="184">1</text><text x="40" y="144">2</text>
+    <text x="40" y="104">3</text><text x="40" y="64">4</text>
+  </g>
+  <text x="37" y="238" font-size="13">0</text>
+  <text x="396" y="240" font-size="13" font-style="italic" text-anchor="end" style="fill: var(--ink, #152d43)">x</text>
+  <text x="58" y="34" font-size="13" font-style="italic" style="fill: var(--ink, #152d43)">y</text>
+  <!-- 函数曲线：过 (1,1) 与 (4,4) -->
+  <path d="M50 220L390 50" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke: var(--accent, #056e69)"/>
+  <!-- 标注点与投影 -->
+  <path d="M210 140V220M50 140H210" fill="none" stroke-width="1.2" stroke-dasharray="4 4" style="stroke: var(--cool, #245e99)"/>
+  <circle cx="210" cy="140" r="4.5" stroke-width="2" style="fill: var(--surface, #fff); stroke: var(--cool, #245e99)"/>
+  <text x="225" y="162" font-size="12" style="fill: var(--cool, #245e99); font-family: var(--text-font, system-ui, sans-serif)">P(2, 2)</text>
+</svg>

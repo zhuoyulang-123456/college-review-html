@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 422" role="img" aria-label="青屿湾等高线示意图，主峰西侧甲坡线密，东侧乙坡线疏，等高距为 100 米">
+  <title>青屿湾等高线与河谷（虚构教学地图）</title>
+  <defs>
+    <pattern id="bay-grid" width="84" height="84" patternUnits="userSpaceOnUse">
+      <path d="M84 0H0V84" fill="none" stroke="#365674" stroke-width="1" opacity=".22" stroke-dasharray="2 4"/>
+    </pattern>
+    <pattern id="bay-water" width="43" height="33" patternUnits="userSpaceOnUse">
+      <path d="M6 7h10m10 17h6" stroke="#77afbd" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+    </pattern>
+    <path id="bay-coast" d="M-10 -10H554C547 12 574 24 613 35S653 83 638 106C627 128 579 121 585 145S640 149 649 180S629 215 597 220C564 225 532 244 553 266C574 293 654 253 706 277C744 296 706 327 752 349L763 381H-10Z"/>
+  </defs>
+  <path fill="#cce9f1" d="M0 0H840V372H0Z"/>
+  <path fill="url(#bay-water)" d="M0 0H840V372H0Z"/>
+  <use href="#bay-coast" fill="none" stroke="#aad9e7" stroke-width="25"/>
+  <use href="#bay-coast" fill="none" stroke="#e1f6fb" stroke-width="12"/>
+  <g stroke="#548b81" stroke-width="1.6" fill="#d7eacb">
+    <use href="#bay-coast"/>
+    <path d="M708 185q16 -18 37 -8t18 23q-9 16 -43 14t-12 -29Z"/>
+    <path d="M774 151q17 -7 17 6t-21 9Z"/>
+  </g>
+  <g stroke="#608864" stroke-width="1.4">
+    <path fill="#b4d8ae" d="M5 -6H475C509 13 522 55 559 62S595 101 552 122C515 140 454 119 436 137C414 161 513 178 528 198C512 211 463 221 430 212S294 255 255 273S158 254 126 264Q54 303 0 263Z"/>
+    <path fill="#8ec4a0" d="M49 -8H359Q438 19 491 59C529 89 417 89 390 112C335 160 474 159 457 190C427 210 391 174 347 201S249 256 197 240S129 247 77 218C32 193 76 142 55 106S12 36 49 -8Z"/>
+    <path fill="#aace8d" d="M82 66C93 31 159 15 211 19C268 22 269 48 327 50C391 53 389 84 352 104C316 128 387 144 371 165S292 173 270 197C234 221 183 217 143 210C97 202 94 151 87 126Q76 97 82 66Z"/>
+    <path fill="#d1da90" d="M101 109C90 69 127 39 173 40C221 41 240 63 282 71S299 112 310 127C328 156 265 153 236 180S165 197 137 180C114 164 111 148 101 109Z"/>
+    <path fill="#edd68e" stroke="#9c7b43" d="M120 119C111 94 114 63 153 60S196 74 226 84C264 105 254 140 212 151S142 179 120 119Z"/>
+    <path fill="#efb877" stroke="#a9703f" d="M137 112C127 85 155 70 183 85S211 126 184 132Q145 144 137 112Z"/>
+    <path fill="#b4d8ae" d="M0 315C69 353 104 290 178 305C237 317 257 364 338 308S437 243 489 280C538 318 582 315 625 310Q683 296 705 372H0Z"/>
+    <path fill="#8ec4a0" d="M322 375C402 305 400 278 461 303S546 361 605 337Q647 318 674 375Z"/>
+    <path fill="#cede99" d="M393 375Q419 319 459 335T532 375Z"/>
+  </g>
+  <path fill="url(#bay-grid)" d="M0 0H840V372H0Z"/>
+  <g fill="none" stroke="#2975a5" stroke-linecap="round">
+    <path d="M362 76C474 77 450 46 497 80S537 139 585 146" stroke-width="3"/>
+    <path d="M207 228C327 275 342 203 417 234S487 221 552 255" stroke-width="5"/>
+    <path d="M435 166Q424 199 458 243" stroke-width="2.5"/>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#143b3f">
+    <g font-size="16" font-weight="550" fill="#395342">
+      <text x="139" y="56" transform="rotate(-9 139 56)">400</text>
+      <text x="264" y="40" transform="rotate(17 264 40)">300</text>
+      <text x="331" y="213" transform="rotate(-28 331 213)">200</text>
+      <text x="352" y="314" transform="rotate(-28 352 314)">100</text>
+    </g>
+    <path d="M157 113l8 -15 8 15Z" fill="#2a382f"/>
+    <text x="184" y="114" font-size="17" font-weight="650" stroke="#f0d695" stroke-width="4" paint-order="stroke">642 m</text>
+    <g fill="#123949" stroke="#fff" stroke-width="2">
+      <circle cx="95" cy="150" r="6"/><circle cx="291" cy="129" r="6"/>
+    </g>
+    <g font-size="22" font-weight="700" stroke="#f1f9e5" stroke-width="4" paint-order="stroke">
+      <text x="31" y="158">甲坡</text><text x="304" y="136">乙坡</text>
+    </g>
+    <g stroke="#fff" stroke-width="2.5" fill="#aa442a">
+      <rect x="491" y="250" width="12" height="12"/><rect x="558" y="106" width="12" height="12"/>
+    </g>
+    <g font-size="18" font-weight="600">
+      <text x="507" y="277">河口</text><text x="576" y="118">北港</text>
+      <text x="672" y="142" fill="#265f84" font-size="23" letter-spacing="7">青屿湾</text>
+      <text x="779" y="40" text-anchor="middle">N</text>
+    </g>
+    <path d="M779 49l-12 38 12 -7 12 7Z" stroke="#173d53" stroke-width="1.8" fill="#fff"/>
+    <path d="M779 49l-12 38 12 -7Z" fill="#173d53"/>
+    <rect x="0" y="365" width="840" height="57" fill="#fff"/>
+    <g font-size="16">
+      <path d="M19 393h36" stroke="#52855b" stroke-width="2"/><text x="64" y="399">等高线</text>
+      <path d="M157 393h35" stroke="#2975a5" stroke-width="4"/><text x="203" y="399">河流</text>
+      <rect x="276" y="386" width="13" height="13" fill="#aa442a"/><text x="300" y="399">聚落</text>
+      <text x="399" y="399">等高距 100 m</text>
+      <path d="M642 396h160v7H642Z" stroke="#18384d" stroke-width="1.5" fill="none"/>
+      <path d="M642 396h80v7H642Z" fill="#18384d"/>
+      <text x="642" y="390" text-anchor="middle">0</text><text x="722" y="390" text-anchor="middle">1</text><text x="802" y="390" text-anchor="middle">2 km</text>
+    </g>
+  </g>
+</svg>

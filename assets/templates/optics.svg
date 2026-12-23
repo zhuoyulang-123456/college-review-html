@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" role="img" aria-label="凸透镜成像光路图">
+  <title>凸透镜成像光路</title>
+  <!-- 模板：物距 u、像距 v 与焦距 f 必须与公式一致；主轴用虚线，延长线也用虚线 -->
+  <path d="M20 110H360" stroke-width="1.2" stroke-dasharray="6 4" style="stroke: var(--muted, #526a7c)"/>
+  <!-- 透镜 -->
+  <path d="M210 40Q233 110 210 180Q187 110 210 40Z" stroke-width="1.8" style="fill: var(--cool-wash, #e6f0fa); stroke: var(--ink, #152d43)"/>
+  <!-- 焦点 -->
+  <g style="fill: var(--ink, #152d43)">
+    <circle cx="150" cy="110" r="3"/>
+    <circle cx="270" cy="110" r="3"/>
+  </g>
+  <g font-size="13" text-anchor="middle" style="font-family: var(--text-font, system-ui, sans-serif); fill: var(--muted, #526a7c)">
+    <text x="150" y="130">F</text>
+    <text x="270" y="130">F′</text>
+  </g>
+  <!-- 物与像 -->
+  <path d="M50 110V60" stroke-width="2.2" stroke-linecap="round" style="stroke: var(--ink, #152d43)"/>
+  <path d="M50 60l-5 9h10z" style="fill: var(--ink, #152d43)"/>
+  <path d="M306 110V140" stroke-width="2.2" stroke-linecap="round" style="stroke: var(--ink, #152d43)"/>
+  <path d="M306 140l-5 -9h10z" style="fill: var(--ink, #152d43)"/>
+  <g font-size="13" style="font-family: var(--text-font, system-ui, sans-serif); fill: var(--ink, #152d43)">
+    <text x="21" y="66">物</text>
+    <text x="316" y="146">像</text>
+  </g>
+  <!-- 两条特殊光线 -->
+  <path d="M50 60H210L306 140" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--accent, #056e69)"/>
+  <path d="M50 60L306 140" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--cool, #245e99)"/>
+  <path d="M126 55l10 5-10 5Z" style="fill: var(--accent, #056e69)"/>
+  <path d="M123 77l9 8-12 2Z" style="fill: var(--cool, #245e99)"/>
+</svg>

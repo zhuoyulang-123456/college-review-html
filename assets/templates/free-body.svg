@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="物块受力图：重力、支持力、拉力与摩擦力">
+  <title>物块受力图</title>
+  <!-- 模板：物块按质点模型处理，箭头从同一点出发；同一图中箭头粗细保持一致，力的符号写在箭头末端 -->
+  <defs>
+    <marker id="fb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" style="fill: var(--ink, #152d43)"/>
+    </marker>
+  </defs>
+  <!-- 接触面 -->
+  <path d="M40 170H320" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--ink, #152d43)"/>
+  <g stroke-width="1.2" stroke-linecap="round" style="stroke: var(--rule-strong, #9cb2bf)">
+    <path d="M60 170l-8 10M90 170l-8 10M120 170l-8 10M240 170l-8 10M270 170l-8 10M300 170l-8 10"/>
+  </g>
+  <!-- 物块 -->
+  <rect x="140" y="110" width="80" height="60" stroke-width="1.8" style="fill: var(--tint-1, #e8f0f3); stroke: var(--ink, #152d43)"/>
+  <circle cx="180" cy="140" r="3.5" style="fill: var(--ink, #152d43)"/>
+  <!-- 四个力 -->
+  <g stroke-width="1.8" stroke-linecap="round" marker-end="url(#fb-arrow)">
+    <path d="M180 140V74" style="stroke: var(--cool, #245e99)"/>
+    <path d="M180 140V206" style="stroke: var(--accent, #056e69)"/>
+    <path d="M180 140H296" style="stroke: var(--ink, #152d43)"/>
+    <path d="M180 140H72" style="stroke: var(--ink, #152d43)"/>
+  </g>
+  <g font-size="14" font-style="italic" style="font-family: var(--text-font, system-ui, sans-serif); fill: var(--ink, #152d43)">
+    <text x="188" y="72" style="fill: var(--cool, #245e99)">N</text>
+    <text x="188" y="204" style="fill: var(--accent, #056e69)">G</text>
+    <text x="288" y="130">F</text>
+    <text x="66" y="130">f</text>
+  </g>
+</svg>

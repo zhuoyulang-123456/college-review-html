@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 258" role="img" aria-label="从投资者角度看现金流。第零年投入一千元，其后三年末分别收回三百、四百和五百元">
+  <title>三年期现金流量图，单位为元</title>
+  <g font-family="system-ui,sans-serif" font-size="17" fill="#193b55">
+    <text x="16" y="25" font-size="15">现金流（元）</text>
+    <path d="M26 112H631" fill="none" stroke="#446277" stroke-width="2"/>
+    <path d="M626 106l14 6-14 6Z" fill="#446277"/>
+    <text x="644" y="118">年</text>
+    <g fill="none" stroke="#087a71" stroke-width="5">
+      <path d="M242 112V86M402 112V74M562 112V62"/>
+    </g>
+    <g fill="#087a71">
+      <path d="M242 76l-9 14h18ZM402 64l-9 14h18ZM562 52l-9 14h18Z"/>
+      <g text-anchor="middle" font-weight="bold" font-size="20">
+        <text x="242" y="65">+300</text><text x="402" y="53">+400</text><text x="562" y="41">+500</text>
+      </g>
+    </g>
+    <path d="M82 112V220" stroke="#b84a25" stroke-width="5"/>
+    <path d="M82 232l-9 -14h18Z" fill="#b84a25"/>
+    <text x="105" y="232" font-size="20" font-weight="bold" fill="#b84a25">−1,000</text>
+    <g text-anchor="middle">
+      <text x="82" y="98">0</text><text x="242" y="141">1</text><text x="402" y="141">2</text><text x="562" y="141">3</text>
+      <g stroke="#fff" stroke-width="2" fill="#224763">
+        <circle cx="82" cy="112" r="5"/><circle cx="242" cy="112" r="5"/><circle cx="402" cy="112" r="5"/><circle cx="562" cy="112" r="5"/>
+      </g>
+    </g>
+    <path d="M302 203H620" stroke="#cedee6"/>
+    <text x="302" y="190" font-weight="600">净现金流合计</text><text x="620" y="190" text-anchor="end" font-size="22" font-weight="700" fill="#056e69">+200 元</text>
+    <text x="302" y="229" font-size="15" fill="#536d80">仅按名义金额相加，未作折现</text>
+  </g>
+</svg>

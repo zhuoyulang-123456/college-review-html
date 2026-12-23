@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末复习 · 课程资料收集</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f6f1e7;
+  --surface:#fdfaf4;
+  --ink:#1d1a16;
+  --muted:#6a6056;
+  --rule:#dcd2c1;
+  --rule-strong:#b9ac98;
+  --control:#8c7f6d;
+  --accent:#b0401f;
+  --accent-dark:#8a2d13;
+  --tint:#f3e4d8;
+  --error:#8f2416;
+  --focus:#1d1a16;
+  --heading-font:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif;
+  --text-font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--text-font);-webkit-text-size-adjust:100%}
+::selection{background:#f0d7c4;color:var(--ink)}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.6}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar-inner{width:min(1120px,calc(100% - 56px));margin:auto;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.02em}
+.seal{width:22px;height:22px;display:grid;place-items:center;background:var(--accent);color:#fff;font:700 13px/1 var(--heading-font);border-radius:2px}
+.local{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+.local i{width:7px;height:7px;background:var(--accent);border-radius:50%}
+
+main{width:min(1120px,calc(100% - 56px));margin:0 auto 64px}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(20px,4vw,56px);align-items:end;padding:34px 0 26px;border-bottom:3px double var(--rule-strong)}
+.intro h1{font-family:var(--heading-font);font-weight:700;font-size:clamp(40px,6.2vw,78px);line-height:1.06;letter-spacing:.01em}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.intro p{max-width:24em;margin-top:14px;color:var(--muted);font-size:14px}
+.intro figure{margin:0}
+.intro img{display:block;width:100%;height:auto;border:1px solid var(--rule-strong)}
+.intro figcaption{margin-top:8px;padding-top:7px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+
+.step-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.step-nav button{position:relative;display:flex;align-items:baseline;gap:10px;min-height:56px;padding:14px 4px 12px;border:0;border-top:3px solid transparent;background:transparent;color:var(--muted);text-align:start}
+.step-nav button:hover{color:var(--ink);background:var(--tint)}
+.step-nav button[aria-current=step]{color:var(--ink);border-top-color:var(--accent)}
+.step-nav b{font:700 15px/1 var(--heading-font);color:var(--accent);font-variant-numeric:tabular-nums}
+.step-nav span{font-weight:650}
+
+.work-body{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:clamp(24px,4vw,60px);align-items:start;padding-top:28px}
+.fields{border:0;margin:0;padding:0;min-width:0}
+#intake,#finished{min-width:0}
+.panel{display:grid;gap:16px}
+.heading{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+h2{font-family:var(--heading-font);font-size:clamp(23px,2.8vw,30px);font-weight:700;line-height:1.25}
+.heading h2:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
+h3{font-size:15px;font-weight:700;line-height:1.4}
+.hint{color:var(--muted);font-size:13px}
+.heading .hint{display:block;margin-top:6px}
+
+.field{display:grid;gap:4px;font-size:13px;font-weight:650;min-width:0}
+.field>input,.field>select,.field>textarea{width:100%;min-height:46px;padding:8px 2px;border:0;border-bottom:1px solid var(--control);border-radius:0;background:transparent;font-weight:450;caret-color:var(--accent)}
+.field>textarea{min-height:82px;resize:vertical;line-height:1.6}
+.field>select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--control) 50%),linear-gradient(135deg,var(--control) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:24px}
+.field>input:hover,.field>select:hover,.field>textarea:hover{border-bottom-color:var(--ink)}
+.field>input:focus,.field>select:focus,.field>textarea:focus{border-bottom-color:var(--accent);background:var(--surface)}
+::placeholder{color:var(--muted);opacity:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+
+.file-grid{border-top:2px solid var(--ink)}
+.bucket{min-width:0;padding:14px 4px 14px 12px;border-bottom:1px solid var(--rule);border-left:3px solid transparent}
+.bucket:hover{background:var(--surface)}
+.bucket[data-populated=true]{border-left-color:var(--accent);background:var(--surface)}
+.bucket.over{background:var(--tint);border-left-color:var(--accent);outline:2px dashed var(--accent);outline-offset:-2px}
+.bucket-head{display:flex;align-items:flex-start;gap:12px;position:relative}
+.bucket-no{flex:0 0 auto;min-width:2ch;font:700 14px/1.5 var(--heading-font);color:var(--accent);font-variant-numeric:tabular-nums}
+.bucket-text{flex:1;min-width:0}
+.bucket .hint{margin-top:2px}
+.drop{flex:0 0 auto}
+.picker{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.pick{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--control);border-radius:2px;color:var(--ink);background:var(--surface);cursor:pointer;font-size:13px;font-weight:650;white-space:nowrap}
+.pick:hover{border-color:var(--ink);background:var(--tint)}
+.picker:focus-visible+.pick{outline:2px solid var(--focus);outline-offset:3px}
+.bucket-empty{margin:10px 0 0 34px;padding:10px 12px;border:1px dashed var(--rule-strong);color:var(--muted);font-size:13px}
+.bucket[data-populated=true] .bucket-empty{display:none}
+.files{list-style:none;margin:10px 0 0 34px;padding:0}
+.files:empty{display:none}
+.files li{padding:10px 0 2px;border-top:1px solid var(--rule)}
+.file-row{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.file-row span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:650}
+.file-row small{margin-left:8px;color:var(--muted);font-size:12px;font-weight:450;white-space:nowrap}
+.file-row button,.topic-row button,.actions button,.topic-editor>button{min-height:44px;padding:6px 12px;border:1px solid var(--control);border-radius:2px;background:var(--surface);font-weight:650;font-size:13px}
+.file-row button:hover,.topic-row button:hover,.actions button:hover,.topic-editor>button:hover{border-color:var(--ink);background:var(--tint)}
+.files li>input{width:100%;min-height:44px;margin-block:8px 4px;padding:6px 2px;border:0;border-bottom:1px solid var(--rule);background:transparent;font-size:14px}
+.files li>input:focus{border-bottom-color:var(--accent)}
+.source-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.source-info label{display:grid;min-width:0;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+.source-info :is(select,input){width:100%;min-height:44px;padding:6px 4px;color:var(--ink);font-size:14px;font-weight:450;background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px}
+.source-info select{height:44px}
+.count{margin-top:12px;color:var(--muted);font-size:13px}
+
+.checkbox{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 14px 12px;border-left:3px solid var(--accent);background:var(--tint);font-weight:700;cursor:pointer}
+.checkbox input{width:20px;height:20px;margin-top:2px;flex:0 0 20px;accent-color:var(--accent)}
+.checkbox small{display:block;margin-top:2px;color:var(--muted);font-weight:450}
+
+.topic-editor{display:grid;gap:8px}
+.topic-editor h3{padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.topic-editor>button{justify-self:start}
+.topic-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;margin:4px 0}
+.topic-row :is(input,select){min-height:44px;padding:6px 2px;border:0;border-bottom:1px solid var(--control);background:transparent;font-size:14px}
+.topic-row :is(input,select):focus{border-bottom-color:var(--accent);background:var(--surface)}
+
+.actions{margin-top:24px}
+.actions-inner{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:2px solid var(--ink)}
+.actions .primary{min-height:48px;padding:8px 20px;border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:15px}
+.actions .primary:hover{border-color:var(--accent-dark);background:var(--accent-dark)}
+#status{margin-bottom:10px;overflow-wrap:anywhere;font-size:13px;color:var(--muted)}
+#status:empty{display:none}
+#status[data-error=true]{color:var(--error);font-weight:650}
+
+.packet{position:relative;padding-left:22px;border-left:1px dashed var(--rule-strong)}
+.packet h2{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.packet strong{display:block;margin:8px 0 14px;font-family:var(--heading-font);font-size:22px;line-height:1.3;overflow-wrap:anywhere}
+.packet dl>div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.packet dt{color:var(--muted);font-size:13px}
+.packet dd{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.packet-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+
+#finished{gap:12px;padding-top:8px}
+#finished h2{font-size:clamp(26px,3.4vw,36px)}
+.stamp{justify-self:start;padding:6px 14px;border:2px solid var(--accent);color:var(--accent);font:700 15px/1.2 var(--heading-font);letter-spacing:.3em;text-indent:.3em;transform:rotate(-3deg)}
+
+@media(prefers-reduced-motion:no-preference){button,.pick{transition:background-color 140ms var(--ease),border-color 140ms var(--ease),transform 120ms var(--ease)}button:not(:disabled):active,.pick:active{transform:scale(.98)}}
+@media(max-width:860px){.work-body{grid-template-columns:minmax(0,1fr) 210px;gap:22px}.intro{grid-template-columns:minmax(0,1fr) minmax(180px,240px)}}
+@media(max-width:680px){
+  main,.topbar-inner{width:calc(100% - 32px)}
+  .intro{grid-template-columns:1fr;padding:24px 0 20px}
+  .step-nav button{min-height:50px;flex-direction:column;gap:3px;padding:10px 2px}
+  .work-body{display:flex;flex-direction:column;gap:18px;padding-top:20px}
+  .packet{order:-1;padding:12px 0 0;border-left:0;border-top:1px dashed var(--rule-strong)}
+  .packet dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .packet dl>div{display:block;padding:0;border:0}
+  .packet dd{text-align:start}
+  .packet-note{display:none}
+  .grid{gap:12px 16px}
+  .bucket{padding-left:10px}
+  .bucket-empty,.files{margin-left:26px}
+  .topic-row{grid-template-columns:1fr 1fr}
+  .topic-row input{grid-column:1/-1}
+  .topic-row button{justify-self:start}
+}
+@media(max-width:360px){.grid,.source-info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <span class="wordmark"><span class="seal" aria-hidden="true">复</span>期末复习工作台</span>
+  <span class="local"><i aria-hidden="true"></i>仅在本机保存</span>
+</div></header>
+<main>
+<header class="intro">
+  <div>
+    <h1>复习<em>委托单</em></h1>
+    <p>填写课程与考试信息、把资料按类别交过来、说明你的基础，Agent 据此制作复习全书。</p>
+  </div>
+  <figure>
+    <img src="cover.jpg" alt="摊开的笔记本、手绘函数图和铅笔" width="1104" height="768">
+    <figcaption>零散的课件、作业和往年卷，整理成一本能查能练的书。</figcaption>
+  </figure>
+</header>
+<div class="workspace">
+<nav class="step-nav" aria-label="填写步骤">
+  <button type="button" data-step="0" aria-current="step"><b aria-hidden="true">01</b><span>课程与考试</span></button>
+  <button type="button" data-step="1"><b aria-hidden="true">02</b><span>整理资料</span></button>
+  <button type="button" data-step="2"><b aria-hidden="true">03</b><span>复习方式</span></button>
+</nav>
+<div class="work-body">
+<form id="intake">
+<fieldset id="fields" class="fields">
+<section class="step-panel" aria-labelledby="course-title">
+<div class="heading"><h2 id="course-title">课程与考试</h2><span class="hint">课程名称必填，其他信息可以稍后补充。</span></div>
+<div class="panel">
+<div class="grid">
+<label class="field">课程名称 <input name="course" required placeholder="例如：计量经济学"></label>
+<label class="field">考试日期 <input name="examDate" type="date"></label>
+</div>
+<div class="grid">
+<label class="field">考试方式 <select name="examMode"><option value="">还不清楚</option><option>闭卷</option><option>开卷</option><option>口试</option><option>上机</option><option>其他</option></select></label>
+<label class="field">还能复习多少小时 <input name="hours" type="number" min="0" step="0.5" placeholder="例如：12"></label>
+</div>
+<label class="field">专业方向与交叉学科（选填）<input name="discipline" placeholder="如金融工程，涉及统计、编程与金融"></label>
+<label class="field">考试要你做什么（选填）<input name="tasks" placeholder="如推导公式、读图定位、对比史料、分析案例"></label>
+<label class="field">范围、题型和老师划的重点 <textarea name="examNotes" placeholder="可以直接粘贴考试说明、老师原话、分值或明确不考的内容"></textarea></label>
+<label class="field">图表、符号与评分要求（选填）<input name="conventions" placeholder="如保留原题图，按课件记号，结果保留两位小数"></label>
+</div>
+</section>
+<section class="step-panel" aria-labelledby="materials-title" hidden>
+<div class="heading"><h2 id="materials-title">整理资料</h2><p class="hint">请按分类添加资料并核对总数。AI 先逐份读完，再按主教材和课堂要求写书。同名文件分别保留，版次可以留空。</p></div>
+<div class="file-grid" id="categories"></div><p id="file-count" class="count" role="status">未添加附件</p>
+<div id="skipped-files" hidden>
+  <p role="alert">以下项目未加入收件清单。请换成有效文件，或确认按当前清单提交。</p>
+  <ul style="overflow-wrap:anywhere"></ul>
+  <button type="button" id="accept-list">已核对，保留当前清单</button>
+</div>
+</section>
+<section class="step-panel" aria-labelledby="profile-title" hidden>
+<div class="heading"><h2 id="profile-title">复习方式</h2><span class="hint">按你的基础安排讲解深度和练习难度。</span></div>
+<div class="panel">
+<label class="checkbox"><input name="beginner" type="checkbox"><span>我从零开始，按完全小白讲<small>从前置概念和最简单的例题开始</small></span></label>
+<div class="grid">
+<label class="field">复习侧重 <select name="focus"><option>概念和刷题并重</option><option>以概念学习为主</option><option>以刷题拿分为主</option></select></label>
+<label class="field">练习难度 <select name="difficulty"><option>由浅入深</option><option>简单</option><option>普通</option><option>困难</option></select></label>
+</div>
+<div id="topic-editor" class="topic-editor">
+<h3>按章标记出勤和掌握情况</h3>
+<div id="topics"></div>
+<button type="button" id="add-topic">添加一章</button>
+</div>
+<label class="field">其他情况或成品要求 <textarea name="personalNotes" placeholder="例如：第 5、6 周没去；特别怕证明题；想要 2 套模拟卷；手机看得多"></textarea></label>
+</div>
+</section>
+</fieldset>
+<div class="actions">
+  <p id="status" role="status"></p>
+  <div class="actions-inner"><button type="button" id="back" hidden>上一步</button><button type="button" class="primary" id="next">下一步：整理资料</button><button class="primary" id="submit" hidden>提交给 Agent</button></div>
+</div>
+</form>
+<aside class="packet" aria-label="本次收件摘要">
+  <h2>本次收件</h2>
+  <strong id="packet-course">未填写课程名</strong>
+  <dl><div><dt>附件</dt><dd id="packet-count">0 份</dd></div><div><dt>复习方式</dt><dd id="packet-focus">概念和刷题并重</dd></div><div><dt>难度</dt><dd id="packet-level">由浅入深</dd></div></dl>
+  <p class="packet-note">提交前请勿刷新或关闭页面。看到「资料已提交」后，可以关闭本页并返回聊天。</p>
+</aside>
+<div hidden id="finished" tabindex="-1" class="panel">
+  <p class="stamp">已收讫</p>
+  <h2>资料已提交</h2>
+  <p id="receipt"></p>
+  <p class="hint">文件已保存，尚待 AI 逐份阅读。请核对下方收件清单，阅读进度和缺页情况会在聊天中说明。</p>
+  <ol id="received-files" style="overflow-wrap:anywhere"></ol>
+</div>
+</div>
+</div>
+</main>
+<script>
+const definitions = [
+  ['syllabus','课程大纲','课程目录、教学计划'],
+  ['exam','考试说明与划重点','考试通知、复习课纪要、老师划重点'],
+  ['handouts','老师的讲义','讲义、公式表、补充材料'],
+  ['slides','课件','PPT、课件 PDF、课堂板书'],
+  ['homework','平时作业','作业原题、答案、批改反馈'],
+  ['quizzes','随堂练习与小测','练习、测验题、订正'],
+  ['past-exams','考题与往年卷','样卷、历年真题、答案和评分标准'],
+  ['notes','个人笔记','课堂笔记、转写、错题记录'],
+  ['other','教材及其他参考资料','教材、图表、代码或数据']
+];
+const roles = [
+  ['', '未指定'], ['primary', '主教材'], ['class', '本届课堂材料'],
+  ['guide', '辅导书'], ['exercises', '习题册'], ['solutions', '答案册'],
+  ['past', '往年试卷'], ['reference', '其他补充']
+];
+const attachments = new Map();
+const form = document.querySelector('#intake');
+const fields = document.querySelector('#fields');
+const submit = document.querySelector('#submit');
+const status = document.querySelector('#status');
+const categories = document.querySelector('#categories');
+const topics = document.querySelector('#topics');
+const limit = 512 * 1024 ** 2;
+const skippedFiles = document.querySelector('#skipped-files');
+document.querySelector('#accept-list').addEventListener('click', () => {
+  skippedFiles.querySelector('ul').replaceChildren();
+  skippedFiles.hidden = true;
+  message('请在提交前确认附件总数。');
+});
+let busy = false;
+let topicNumber = 0;
+function message(text, error = false) {
+  status.textContent = text;
+  status.dataset.error = String(error);
+}
+function summarize() {
+  const count = [...attachments.values()].reduce((sum, list) => sum + list.length, 0);
+  document.querySelector('#file-count').textContent = count ? '已添加 ' + count + ' 份附件' : '未添加附件';
+  document.querySelector('#packet-count').textContent = count + ' 份';
+}
+for (const [index, [key, label, help]] of definitions.entries()) {
+  const bucket = document.createElement('div');
+  bucket.className = 'bucket';
+  bucket.dataset.category = key;
+  bucket.innerHTML = '<div class="bucket-head"><span class="bucket-no" aria-hidden="true"></span><div class="bucket-text"><h3></h3><p class="hint"></p></div><div class="drop"><input type="file" multiple class="picker"><label class="pick">选择文件</label></div></div><p class="bucket-empty">把文件拖到这里</p><ul class="files"></ul>';
+  bucket.querySelector('.bucket-no').textContent = String(index + 1).padStart(2, '0');
+  bucket.querySelector('h3').textContent = label;
+  bucket.querySelector('.hint').textContent = help;
+  const picker = bucket.querySelector('input');
+  picker.id = 'files-' + key;
+  picker.setAttribute('aria-label', label + '：选择文件');
+  bucket.querySelector('.pick').htmlFor = picker.id;
+  const list = bucket.querySelector('.files');
+  const selected = [];
+  attachments.set(key, selected);
+  function add(files) {
+    if (busy) return;
+    let oversized = 0, empty = 0;
+    for (const file of files) {
+      if (!file.size || file.size > limit) {
+        const notice = document.createElement('li');
+        notice.textContent = file.name + (file.size ? ' · 超过 512 MB' : ' · 空文件或文件夹');
+        skippedFiles.querySelector('ul').append(notice);
+        skippedFiles.hidden = false;
+        if (file.size) oversized++;
+        else empty++;
+        continue;
+      }
+      const item = { file, note: '', role: '', edition: '' };
+      bucket.dataset.populated = 'true';
+      selected.push(item);
+      const row = document.createElement('li');
+      row.innerHTML = '<div class="file-row"><span></span><button type="button">移除</button></div><input placeholder="添加说明（选填）">';
+      const name = row.querySelector('span');
+      name.textContent = file.name;
+      const size = document.createElement('small');
+      size.textContent = file.size >= 1024 ** 2 ? (file.size / 1024 ** 2).toFixed(1) + ' MB' : Math.max(1, Math.round(file.size / 1024)) + ' KB';
+      name.append(size);
+      const input = row.querySelector('input');
+      input.setAttribute('aria-label', file.name + ' 的说明');
+      input.addEventListener('input', () => { item.note = input.value; });
+      const info = document.createElement('div');
+      info.className = 'source-info';
+      info.innerHTML = '<label>资料用途<select data-source-role></select></label><label>版本或学期<input data-source-edition placeholder="如 第五版"></label>';
+      const role = info.querySelector('select');
+      for (const [value, label] of roles) role.add(new Option(label, value));
+      const edition = info.querySelector('input');
+      role.setAttribute('aria-label', file.name + ' 的资料用途');
+      edition.setAttribute('aria-label', file.name + ' 的版本或学期');
+      role.addEventListener('change', () => { item.role = role.value; });
+      edition.addEventListener('input', () => { item.edition = edition.value.trim(); });
+      row.insertBefore(info, input);
+      const remove = row.querySelector('button');
+      remove.setAttribute('aria-label', '移除 ' + file.name);
+      remove.addEventListener('click', () => {
+        selected.splice(selected.indexOf(item), 1);
+        row.remove();
+        if (!selected.length) delete bucket.dataset.populated;
+        picker.focus();
+        summarize();
+        message('已移除 ' + file.name);
+      });
+      list.append(row);
+    }
+    summarize();
+    const accepted = files.length - oversized - empty;
+    const skipped = (empty ? empty + ' 个空文件或文件夹未添加，请选择有内容的文件。' : '') +
+      (oversized ? oversized + ' 个文件超过 512 MB，未添加，请分卷后提交。' : '');
+    message((accepted ? '已添加 ' + accepted + ' 份附件至「' + label + '」。' : '') + skipped, !!skipped);
+  }
+  picker.addEventListener('change', () => { add(picker.files); picker.value = ''; });
+  bucket.addEventListener('dragover', event => { event.preventDefault(); if (!busy) bucket.classList.add('over'); });
+  bucket.addEventListener('dragleave', event => { if (!bucket.contains(event.relatedTarget)) bucket.classList.remove('over'); });
+  bucket.addEventListener('drop', event => { event.preventDefault(); bucket.classList.remove('over'); add(event.dataTransfer.files); });
+  categories.append(bucket);
+}
+function addTopic(focus) {
+  const row = document.createElement('div');
+  row.className = 'topic-row';
+  const number = ++topicNumber;
+  row.innerHTML = '<input placeholder="章节或知识点"><select><option>出勤未注明</option><option>上过课</option><option>没上过</option></select><select><option>掌握未注明</option><option>完全掌握</option><option>简单了解</option><option>完全不懂</option></select><button type="button">删除</button>';
+  row.querySelectorAll('input,select').forEach((input, i) => input.setAttribute('aria-label', ['章节名称','出勤情况','掌握情况'][i] + ' ' + number));
+  row.querySelector('button').addEventListener('click', () => {
+    row.remove();
+    document.querySelector('#add-topic').focus();
+  });
+  topics.append(row);
+  if (focus) row.querySelector('input').focus();
+}
+const steps = [...document.querySelectorAll('[data-step]')];
+const panels = [...document.querySelectorAll('.step-panel')];
+const back = document.querySelector('#back');
+const next = document.querySelector('#next');
+let step = 0;
+
+function showStep(index, focus = true) {
+  if (busy) return;
+  if (index > 0 && !form.elements.course.value.trim()) {
+    showStep(0, false);
+    message('请先填写课程名称。', true);
+    form.elements.course.focus();
+    return;
+  }
+  if (step === 0 && index > 0 && !form.reportValidity()) return;
+  if (index > 1 && !skippedFiles.hidden) {
+    showStep(1, false);
+    message('有项目未加入，请先核对清单。', true);
+    skippedFiles.scrollIntoView({ block: 'center' });
+    return;
+  }
+  step = index;
+  panels.forEach((panel, i) => { panel.hidden = i !== step; });
+  steps.forEach((button, i) => {
+    if (i === step) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+  back.hidden = step === 0;
+  next.hidden = step === panels.length - 1;
+  submit.hidden = !next.hidden;
+  next.textContent = step === 0 ? '下一步：整理资料' : '下一步：复习方式';
+  message('');
+  if (focus) {
+    const title = panels[step].querySelector('h2');
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+steps.forEach((button, i) => button.addEventListener('click', () => showStep(i)));
+back.addEventListener('click', () => showStep(step - 1));
+next.addEventListener('click', () => showStep(step + 1));
+form.elements.course.addEventListener('input', () => {
+  document.querySelector('#packet-course').textContent = form.elements.course.value.trim() || '未填写课程名';
+  if (status.dataset.error === 'true' && form.elements.course.value.trim()) message('');
+});
+form.elements.focus.addEventListener('change', () => {
+  document.querySelector('#packet-focus').textContent = form.elements.focus.value;
+});
+form.elements.difficulty.addEventListener('change', () => {
+  document.querySelector('#packet-level').textContent = form.elements.difficulty.value;
+});
+form.addEventListener('invalid', event => {
+  const index = panels.findIndex(panel => panel.contains(event.target));
+  if (index >= 0 && index !== step) showStep(index, false);
+}, true);
+addTopic(false);
+document.querySelector('#add-topic').addEventListener('click', () => addTopic(true));
+form.elements.beginner.addEventListener('change', event => {
+  document.querySelector('#topic-editor').hidden = event.target.checked;
+});
+
+async function request(endpoint, body) {
+  const response = await fetch(endpoint, { method: 'POST', body });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+// 在最后一步编辑章节名时，回车不能等同于用户点击最终提交。
+form.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing && step === panels.length - 1 &&
+      event.target.matches('#topics input')) {
+    event.preventDefault();
+    event.target.closest('.topic-row').querySelector('select').focus();
+  }
+});
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  if (!skippedFiles.hidden && step === panels.length - 1) { showStep(step); return; }
+  if (step < panels.length - 1) { showStep(step + 1); return; }
+  const brief = Object.fromEntries(new FormData(form));
+  brief.course = brief.course.trim();
+  if (!brief.course) {
+    message('请填写课程名称。', true);
+    form.elements.course.focus();
+    return;
+  }
+  brief.beginner = form.elements.beginner.checked;
+  brief.topics = brief.beginner ? [] : [...topics.children].map(row => {
+    const [topic, attendance, mastery] = [...row.querySelectorAll('input,select')].map(input => input.value.trim());
+    return { topic, attendance, mastery };
+  }).filter(row => row.topic);
+  const queue = [...attachments].flatMap(([category, items]) => items.map(item => ({category, ...item})));
+  if (queue.reduce((sum, item) => sum + item.file.size, 0) > 4 * 1024 ** 3) {
+    message('附件合计超过 4 GB。请移除部分文件再提交。', true);
+    return;
+  }
+  busy = true;
+  fields.disabled = submit.disabled = back.disabled = true;
+  steps.forEach(button => { button.disabled = true; });
+  submit.textContent = '正在提交…';
+  const files = [];
+  try {
+    for (const [i, item] of queue.entries()) {
+      message('正在保存附件 ' + (i + 1) + ' / ' + queue.length + '：' + item.file.name);
+      const { id } = await request('upload', item.file);
+      files.push({ id, category:item.category, name:item.file.name, note:item.note,
+        role:item.role, edition:item.edition });
+    }
+    message('正在保存复习要求…');
+    const result = await request('submit', JSON.stringify({ brief, files }));
+    form.hidden = true;
+    document.querySelector('.packet').hidden = true;
+    steps.forEach(button => { button.disabled = true; });
+    const finished = document.querySelector('#finished');
+    finished.hidden = false;
+    document.querySelector('#receipt').textContent = brief.course + ' · ' + result.files + ' 份附件';
+    const received = document.querySelector('#received-files');
+    received.hidden = !files.length;
+    for (const entry of files) {
+      const row = document.createElement('li');
+      row.textContent = [entry.name, entry.edition].filter(Boolean).join(' · ');
+      received.append(row);
+    }
+    finished.focus();
+  } catch (error) {
+    if (files.length) {
+      try { await request('discard', JSON.stringify({ ids: files.map(file => file.id) })); } catch {}
+    }
+    message('提交未确认：' + error.message + '。已保留当前页面填写内容，可重试。', true);
+    busy = false;
+    fields.disabled = submit.disabled = back.disabled = false;
+    steps.forEach(button => { button.disabled = false; });
+    submit.textContent = '提交给 Agent';
+  }
+});
+window.addEventListener('dragover', event => event.preventDefault());
+window.addEventListener('drop', event => event.preventDefault());
+</script>
+</body>
+</html>

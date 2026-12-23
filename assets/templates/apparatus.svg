@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-label="固体加热制取气体的实验装置">
+  <title>固体加热制取气体</title>
+  <!-- 模板：仪器按真实连接顺序画；药品、火焰、气体流向用文字标出，仪器名写全称 -->
+  <!-- 铁架台 -->
+  <path d="M60 36V214" stroke-width="2" stroke-linecap="round" style="stroke: var(--ink, #152d43)"/>
+  <rect x="36" y="214" width="120" height="8" style="fill: var(--ink, #152d43)"/>
+  <path d="M60 110H128" stroke-width="3" stroke-linecap="round" style="stroke: var(--ink, #152d43)"/>
+  <!-- 试管与药品 -->
+  <path d="M128 70V170A12 12 0 0 0 152 170V70" stroke-width="1.8" style="fill: var(--surface, #fff); stroke: var(--ink, #152d43)"/>
+  <g style="fill: var(--ink-2, #324c60)">
+    <circle cx="136" cy="176" r="2.2"/><circle cx="144" cy="178" r="2.2"/><circle cx="140" cy="170" r="2.2"/>
+  </g>
+  <!-- 塞子与导管 -->
+  <rect x="126" y="64" width="28" height="8" style="fill: var(--ink-2, #324c60)"/>
+  <path d="M140 196q-7 -8 0 -14q7 6 0 14z" style="fill: var(--signal, #bc4d28)"/>
+  <!-- 酒精灯 -->
+  <path d="M118 198H162L168 214H112Z" stroke-width="1.8" stroke-linejoin="round" style="fill: var(--surface, #fff); stroke: var(--ink, #152d43)"/>
+  <path d="M128 106h9v8h-9" style="fill:var(--ink, #152d43)"/>
+  <!-- 集气瓶 -->
+  <path d="M280 120V214H320V120" stroke-width="1.8" style="fill: var(--surface, #fff); stroke: var(--ink, #152d43)"/>
+  <path d="M140 82V50H300V188" fill="none" stroke-width="2.6" stroke-linejoin="round" style="stroke: var(--cool, #245e99)"/>
+  <path d="M246 44l11 6-11 6Z" style="fill: var(--cool, #245e99)"/>
+  <g font-size="13" style="font-family: var(--text-font, system-ui, sans-serif); fill: var(--ink, #152d43)">
+    <text x="160" y="128">试管</text><text x="70" y="91">铁架台</text>
+    <text x="190" y="44">导管</text>
+    <text x="330" y="172">集气瓶</text>
+    <text x="176" y="210">酒精灯</text>
+    <text x="192" y="184" style="fill: var(--muted, #526a7c)">药品</text>
+  </g>
+  <path d="M152 178H186" stroke-width="1" stroke-dasharray="3 3" style="stroke: var(--muted, #526a7c)"/>
+</svg>

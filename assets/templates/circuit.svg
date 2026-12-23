@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="串联电路断开，电流为零">
+  <title>串联电路</title>
+  <!-- 模板：元件符号按国标画法；闭合后才标实际电流方向，元件旁写符号而不是中文名 -->
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink, #152d43)">
+    <path d="M40 170V60H100"/>
+    <path d="M116 60H200"/>
+    <path d="M260 60H380V170H190"/>
+    <path d="M150 170H40"/>
+    <!-- 开关 S（断开） -->
+    <path d="M150 170L188 156"/>
+  </g>
+  <g style="fill: var(--ink, #152d43)">
+    <circle cx="150" cy="170" r="3"/>
+    <circle cx="190" cy="170" r="3"/>
+  </g>
+  <!-- 电源 E：长正短负 -->
+  <path d="M100 42V78" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--ink, #152d43)"/>
+  <path d="M116 50V70" stroke-width="4" stroke-linecap="round" style="stroke: var(--ink, #152d43)"/>
+  <!-- 电阻 R -->
+  <rect x="200" y="48" width="60" height="24" stroke-width="1.8" style="fill: var(--surface, #fff); stroke: var(--ink, #152d43)"/>
+  <g font-size="14" font-style="italic" style="font-family: var(--text-font, system-ui, sans-serif); fill: var(--ink, #152d43)">
+    <text x="183" y="122" font-size="20" style="fill: var(--cool, #245e99)">I = 0</text>
+    <text x="104" y="34">E</text>
+    <text x="224" y="40">R</text>
+    <text x="164" y="196">S</text>
+  </g>
+</svg>

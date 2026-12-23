@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="细胞结构示意图与引线标注">
+  <title>细胞结构示意</title>
+  <!-- 模板：引线从结构边缘出发、折一次再写名称；名称统一放在图的同一侧，避免压住结构 -->
+  <ellipse cx="150" cy="110" rx="112" ry="82" stroke-width="2" style="fill: var(--tint-1, #e8f0f3); stroke: var(--ink, #152d43)"/>
+  <ellipse cx="96" cy="152" rx="26" ry="18" stroke-width="1.4" style="fill: var(--surface, #fff); stroke: var(--rule-strong, #9cb2bf)"/>
+  <circle cx="132" cy="104" r="32" stroke-width="2" style="fill: var(--accent-wash, #dcf2eb); stroke: var(--accent, #056e69)"/>
+  <circle cx="126" cy="98" r="9" style="fill: var(--accent, #056e69)"/>
+  <rect x="176" y="138" width="46" height="20" rx="10" stroke-width="1.6" style="fill: var(--cool-wash, #e6f0fa); stroke: var(--cool, #245e99)"/>
+  <path d="M182 148q4 -12 8 0t8 0t8 0t8 0" fill="none" style="stroke:var(--cool, #245e99)"/>
+  <g fill="none" stroke-width="1.2" style="stroke: var(--muted, #526a7c)">
+    <path d="M164 96L288 60H300"/>
+    <path d="M222 148L288 148H300"/>
+    <path d="M258 88L288 104H300"/>
+    <path d="M96 170V196H82"/>
+  </g>
+  <g font-size="13" style="font-family: var(--text-font, system-ui, sans-serif); fill: var(--ink, #152d43)">
+    <text x="306" y="64">细胞核</text>
+    <text x="306" y="152">线粒体</text>
+    <text x="306" y="108">细胞膜</text>
+    <text x="76" y="200" text-anchor="end">液泡</text>
+  </g>
+</svg>

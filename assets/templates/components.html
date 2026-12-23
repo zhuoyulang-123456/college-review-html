@@ -1,0 +1,150 @@
+<!-- 组件片段库：复制需要的片段进正文，class 与 data 属性保持不变。
+     全部依赖 review-reader.css；SVG 骨架见 assets/templates/*.svg。 -->
+
+<!-- 1. 语义块：考点 / 易错 / 定义 / 方法，标签可用元素或 data-label -->
+<div class="review-callout is-exam">
+  <p class="review-callout-label">考点</p>
+  <p>写这一条要会什么、怎么考。</p>
+</div>
+<div class="review-callout is-trap" data-label="易错">
+  <p>写最容易错的地方，以及怎么避开。</p>
+</div>
+<div class="review-callout is-def" data-label="定义">
+  <p>写准确定义，一句话说完。</p>
+</div>
+<div class="review-callout is-method" data-label="方法">
+  <p>写解题步骤或推导思路。</p>
+</div>
+
+<!-- 2. 正文重点：荧光笔压下半行，不撑开行距 -->
+<p>普通正文里 <mark>必背内容</mark> 用荧光笔，<strong>关键判断</strong> 用加粗，
+  <span class="review-key-solid">整块重点</span> 用实心底，全篇只用这三档。</p>
+
+<!-- 3. 编号公式 + 变量说明 -->
+<div class="review-math">
+  <div class="review-math-body">f(x) = ax² + bx + c</div>
+  <div class="review-math-no">(3.2)</div>
+  <dl class="review-math-vars">
+    <dt>a</dt><dd>二次项系数，a ≠ 0</dd>
+    <dt>x</dt><dd>自变量</dd>
+  </dl>
+</div>
+
+<!-- 4. 推导：只在上文给出确定条件后使用 -->
+<div class="review-derive">
+  <span class="derive-eq">条件</span><span class="derive-body">已知 f(0) = 1，代入 (3.2)</span>
+  <span class="derive-eq">结果</span><span class="derive-body">c = 1</span>
+  <p class="derive-note">这里只确定了常数项 c。</p>
+</div>
+
+<!-- 5. 数值表（财会、统计、实验数据）：右对齐、等宽数字、斑马纹、合计行 -->
+<div class="review-table is-zebra is-numbered">
+  <table>
+    <caption>某公司两年利润表（单位：万元）</caption>
+    <thead>
+      <tr><th scope="col">项目</th><th scope="col" class="num">2024</th><th scope="col" class="num">2025</th><th scope="col" class="num">同比</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">营业收入</th><td class="num">1,234.5</td><td class="num">1,356.2</td><td class="num">+9.9%</td></tr>
+      <tr><th scope="row">营业成本</th><td class="num">812.0</td><td class="num">866.4</td><td class="num">+6.7%</td></tr>
+      <tr class="is-subtotal"><th scope="row">毛利</th><td class="num">422.5</td><td class="num">489.8</td><td class="num">+15.9%</td></tr>
+      <tr class="is-total"><th scope="row">净利润</th><td class="num">96.3</td><td class="num">118.7</td><td class="num">+23.3%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 6. 对比表：列围绕判别维度，表头写清比较口径 -->
+<div class="review-table is-compact">
+  <table>
+    <caption>三种方法的适用条件</caption>
+    <thead>
+      <tr><th scope="col">方法</th><th scope="col">适用条件</th><th scope="col">局限</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">方法 A</th><td>样本独立、方差齐</td><td>不耐受离群值</td></tr>
+      <tr><th scope="row">方法 B</th><td>大样本、分布未知</td><td>小样本不稳定</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 7. 图注中的来源字段逐图填写。下例为自编示例，换图时同步修改几何、数值与描述。 -->
+<figure class="review-figure is-numbered">
+  <svg viewBox="0 0 400 190" role="img" aria-label="直角三角形的两条直角边长为 3 和 4，斜边长为 5">
+    <path d="M110 20V155H290Z" fill="var(--cool-wash,#e6f0fa)" stroke="var(--cool,#245e99)" stroke-width="2"/>
+    <path d="M110 140H125V155" fill="none" stroke="var(--cool,#245e99)" stroke-width="2"/>
+    <g font-size="18" fill="var(--ink,#152d43)" text-anchor="middle">
+      <text x="91" y="97">3</text><text x="200" y="179">4</text><text x="215" y="80">5</text>
+    </g>
+  </svg>
+  <figcaption>两直角边的平方和等于斜边的平方。<span class="source">自编几何示例，边长采用同一单位。</span></figcaption>
+</figure>
+
+<!-- 8. 照片或显微图。替换整条 src、原图宽高、alt 和图注后才能使用。 -->
+<figure class="review-figure is-photo is-numbered">
+  <img src="替换成原图的完整数据地址" alt="写明可观察的结构、方向和图中已有标尺">
+  <figcaption>写观察条件和可以从图中判断的内容。<span class="source">核实原图出处和使用条件。</span></figcaption>
+</figure>
+
+<!-- 9. 原书图版、史料或习题截图。题目里的 figure 放在 label 外。 -->
+<div class="review-pair">
+  <figure class="review-figure is-scan is-numbered">
+    <img src="替换成原图的完整数据地址" alt="写明读图所需条件，避免泄露答案">
+    <figcaption>图号、子图、读图任务。<span class="source">原书名与版次、印刷页、图号或习题号、原图或局部标识。</span></figcaption>
+  </figure>
+  <div>
+    <h3>读图提示</h3>
+    <p>核对符号和题干条件。用可选择的正文补足小字和图例。</p>
+  </div>
+</div>
+
+<!-- 密集图用 .review-figure-frame 仅在局部滚动。每个 figure 内限一个可放大主图。
+     计算机代码用 <pre><code>…</code></pre>，尖括号按 HTML 转义。
+     另见 design-sample.html 中的完整可用示例。 -->
+
+<!-- 10. 时间线与步骤流 -->
+<ol class="review-timeline">
+  <li><span class="time">1916</span>索绪尔《普通语言学教程》出版，结构主义语言学形成。</li>
+  <li><span class="time">1957</span>乔姆斯基《句法结构》出版，生成语法兴起。</li>
+</ol>
+
+<ol class="review-steps">
+  <li>先写已知条件与符号约定。</li>
+  <li>代入公式，注意单位统一。</li>
+  <li>回代检验量纲与数量级。</li>
+</ol>
+<!-- 11. 教辅内页。片段只示范包装方式，由 AI 保留原文及其属性，空项整组省略。
+     在已有 .review-chapter 上加 data-review-layout="map"、"gloss" 或 "practice"。
+     下列各组可单独用，栏内不再套栏，原有 id、data-review-mode 和证据属性照留。 -->
+
+<!-- 章节眉题。没有现成的数字就省略 review-folio，短语可选用 review-phrase。 -->
+<h2><span class="subject"><span class="review-folio"><!-- 原章号 --></span><!-- 原学科或节名 --></span><!-- 原题名 --><span class="review-phrase"><!-- 连读的短语 --></span></h2>
+
+<!-- 红黑双栏。也可直接把两个已有的完整 form 放入容器，去掉这里的两个 div。
+     共同材料、卷头、倒计时和成绩放在容器外，隐藏解析留在原题内。 -->
+<div class="review-columns">
+  <div><h4><!-- 原小标题 --></h4><p><!-- 第一项 --></p></div>
+  <div><h4><!-- 原小标题 --></h4><p><!-- 第二项 --></p></div>
+</div>
+
+<!-- 蓝黑框图。并列关系才用此结构，有序步骤沿用 ol.review-route。 -->
+<div class="review-framework">
+  <h4><!-- 上位概念 --></h4>
+  <ul role="list">
+    <li><strong><!-- 原分项 --></strong><!-- 对应说明 --></li>
+    <li><strong><!-- 原分项 --></strong><!-- 对应说明 --></li>
+  </ul>
+</div>
+
+<!-- 同一段里的短注。原本各自成段时使用 div.review-aside 包 div 与 aside。 -->
+<p class="review-aside"><span><!-- 原段主文 --></span><span role="note"><!-- 原旁注 --></span></p>
+
+<!-- 青黑对批。每对重复整个容器，原文和注释都保留自己的来源标记。
+     如原件有两个栏名，分别用 h4 放到两个 div 的首位。 -->
+<div class="review-parallel">
+  <div><blockquote><!-- 原文 --></blockquote></div>
+  <div><p><!-- 与左侧对应的解读 --></p></div>
+</div>
+<div class="review-prose">
+  <p><!-- 连续讲解的原段落 --></p>
+  <p><!-- 下一段落 --></p>
+</div>

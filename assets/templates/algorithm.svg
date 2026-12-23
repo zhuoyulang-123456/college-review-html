@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 284" role="img" aria-label="升序数组二分查找目标 19，先取下标 3 的 12，再取下标 5 的 19 命中">
+  <title>二分查找的两次比较</title>
+  <defs>
+    <g id="bs-values" font-weight="600" font-size="21" text-anchor="middle">
+      <text x="114" y="0">2</text><text x="188" y="0">5</text><text x="262" y="0">8</text>
+      <text x="336" y="0">12</text><text x="410" y="0">14</text><text x="484" y="0">19</text><text x="558" y="0">27</text>
+    </g>
+    <path id="bs-row" fill="none" stroke="#7f98ab" stroke-width="1.5" d="M77 0H595V54H77ZM151 0V54M225 0V54M299 0V54M373 0V54M447 0V54M521 0V54"/>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="17" fill="#17364f">
+    <g text-anchor="middle" font-size="16" fill="#516777">
+      <text x="38" y="27">下标</text>
+      <text x="114" y="27">0</text><text x="188" y="27">1</text><text x="262" y="27">2</text>
+      <text x="336" y="27">3</text><text x="410" y="27">4</text><text x="484" y="27">5</text><text x="558" y="27">6</text>
+    </g>
+    <rect x="299" y="45" width="74" height="54" fill="#ffedc5"/>
+    <use href="#bs-row" y="45"/><use href="#bs-values" y="79"/>
+    <text x="15" y="78">首轮</text>
+    <path d="M336 102v12h-30" stroke="#98502e" fill="none" stroke-width="2"/>
+    <text x="298" y="127" fill="#924421" text-anchor="end">12 &lt; 19，排除下标 0 至 3</text>
+    <path d="M373 146v-9h222v9" fill="none" stroke="#076c68" stroke-width="2"/>
+    <text x="484" y="126" text-anchor="middle" fill="#076c68">保留右半段</text>
+    <rect x="77" y="168" width="296" height="54" fill="#edf1f4"/>
+    <rect x="447" y="168" width="74" height="54" fill="#adede0"/>
+    <use href="#bs-row" y="168"/><use href="#bs-values" y="202"/>
+    <path d="M90 195H360" stroke="#8194a0" stroke-width="2"/>
+    <rect x="447" y="168" width="74" height="54" fill="none" stroke="#087c72" stroke-width="3"/>
+    <text x="15" y="201">次轮</text>
+    <text x="484" y="259" font-weight="600" text-anchor="middle" fill="#056e69">命中，返回下标 5</text>
+  </g>
+</svg>
